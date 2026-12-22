@@ -8,16 +8,16 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="黄金君 Golden-kun"><meta property="og:url" content="https://goldenkun-guide.github.io/"><meta property="og:title" content="黄金君 Golden-kun｜Golden Gai Bar Map（非公式）"><meta property="og:description" content="新宿ゴールデン街の店さがし【非公式】。Unofficial guide to the bars of Shinjuku Golden Gai: hours, prices, where to find them. 黃金君的黃金街酒吧地圖：營業時間、收費、位置。">
 <meta property="og:image" content="https://goldenkun-guide.github.io/og-golden-kun.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="夜のゴールデン街の路地 / An alley of Golden Gai at night">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#191512">
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.svg?v=74bbe4ab" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png?v=c7439884">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Serif+HK:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Klee+One:wght@400;600&family=Shippori+Mincho+B1:wght@400;700&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Alegreya+Sans:wght@400;700&family=Dela+Gothic+One&family=Yuji+Syuku&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Serif+HK:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Klee+One:wght@400;600&family=Shippori+Mincho+B1:wght@400;700&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Alegreya+Sans:wght@400;700&family=Dela+Gothic+One&family=Yuji+Syuku&display=swap"></noscript>
-<link rel="stylesheet" href="kai.css"><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="kai.css?v=8f89886d"><link rel="stylesheet" href="style.css?v=5972ac31">
+<link rel="stylesheet" href="shop.css?v=a551066d">
 </head>
 <body>
-<noscript><p style="padding:24px">この案内は JavaScript を使います。ブラウザーの設定で有効にしてください。<br>This guide needs JavaScript. 請開啟瀏覽器的 JavaScript。</p></noscript>
-<header id="top"><button class="kun" data-about><img src="icon.svg" alt=""><span><b data-t="kunT"></b><small data-t="kunS"></small></span></button><div class="hr"><button id="bookB" hidden></button><button id="abB" data-about></button><select id="lang" aria-label="Language"></select></div></header>
+<noscript><p style="margin:0;padding:24px;background:#fbf8f1;color:#1d1a18">この案内は JavaScript を使います。ブラウザーの設定で有効にしてください。<br>This guide needs JavaScript. 請開啟瀏覽器的 JavaScript。</p></noscript>
+<header id="top"><button class="kun" data-about><img src="icon.svg?v=74bbe4ab" alt=""><span><b data-t="kunT"></b><small data-t="kunS"></small></span></button><div class="hr"><button id="bookB" hidden></button><button id="abB" data-about></button><select id="lang" aria-label="Language"></select></div></header>
 <section id="scene">
  <h1 class="sr" data-t="titleN"></h1>
  <div id="pic">
@@ -41,7 +41,6 @@
  <div id="quick"></div>
  <div id="chips" hidden></div>
  <nav id="streets"></nav>
- <i id="edge" aria-hidden="true"></i>
  <div class="cl"><p id="count" aria-live="polite"></p><button id="saved"></button><button id="three"></button></div>
  <div id="list"></div>
 </main>
@@ -58,13 +57,14 @@
 <button id="fly" hidden></button>
 <dialog id="about" aria-labelledby="abN"><button class="bx" data-aboutx></button><div id="abD"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="i18n.js"></script>
-<script src="i18n.hk.js"></script>
-<script src="about.js"></script>
-<script src="three.min.js"></script>
-<script src="street.js"></script>
-<script src="rally.js"></script>
-<script src="shop.js"></script>
-<script src="app.js"></script>
+<script>window.GV={"bars.json":"c4d6d604","news.json":"4f9064a5","rally.json":"6c918167","city.json":"3462d15b","signs.json":"6d16099f","text.zh.json":"e4e2b588","text.hk.json":"77800586","text.en.json":"95d43d7a","text.ja.json":"5a210ba8","text.ko.json":"fc06a951","pk_d0.json":"ed7bd6e5","pk_d1.json":"9f721382","pk_d2.json":"0e5f5970","pk_d3.json":"fe2075c2","pk_d4.json":"67ad0868","pk_d5.json":"73885e87","pk_d6.json":"1a173471","pk_m0.json":"c999d087","pk_m1.json":"5da7d102","pk_m2.json":"a8bef08e","c_city.json":"9d781d6f","c_east.json":"f02cacfa","c_g1.json":"a3635e7a","c_g2.json":"bd0f1d08","c_gate.json":"d3d5edbb","c_h1.json":"09af2ddf","c_h3.json":"035fad04","c_h5.json":"9c05fe47","c_h8.json":"15687a4e","c_jinja.json":"6b738d0d","c_ma.json":"924bdde2","c_west.json":"dfb78342","c_yu.json":"78928600","l_city_lamp.webp":"e8b1fb0e","l_city_probe.webp":"a75e0899","l_city_sky.webp":"68bd89f8","l_east_lamp.webp":"8d4167cc","l_east_probe.webp":"e6de70a0","l_east_sky.webp":"d2f11545","l_g1_lamp.webp":"098f5777","l_g1_probe.webp":"91828790","l_g1_sky.webp":"c0680b02","l_g2_lamp.webp":"c4b220a6","l_g2_probe.webp":"aa9e9912","l_g2_sky.webp":"5655bbf2","l_gate_lamp.webp":"3fdd3f32","l_gate_probe.webp":"beaa1b81","l_gate_sky.webp":"a3a235b7","l_h1_lamp.webp":"84f4f299","l_h1_probe.webp":"901cdfd0","l_h1_sky.webp":"7ae735bd","l_h3_lamp.webp":"98cc5c91","l_h3_probe.webp":"57200369","l_h3_sky.webp":"b01f3c30","l_h5_lamp.webp":"f7dad89d","l_h5_probe.webp":"1b07d4d8","l_h5_sky.webp":"6a31cada","l_h8_lamp.webp":"12163256","l_h8_probe.webp":"215cb38c","l_h8_sky.webp":"12985a20","l_jinja_lamp.webp":"da09258a","l_jinja_probe.webp":"0ec7228f","l_jinja_sky.webp":"bb2a828a","l_ma_lamp.webp":"6840edcb","l_ma_probe.webp":"b2f01933","l_ma_sky.webp":"027bd33e","l_west_lamp.webp":"bbaf12ff","l_west_probe.webp":"de51ce3d","l_west_sky.webp":"59fef6ef","l_yu_lamp.webp":"4b383a52","l_yu_probe.webp":"f9e72665","l_yu_sky.webp":"b56dff7f","signs.g1.json":"64c61f8c","signs.g2.json":"6120ba33","signs.h1.json":"fdda3af7","signs.h3.json":"07139be2","signs.h5.json":"f357faf7","signs.h8.json":"00f56c9a","signs.ma.json":"e8170a4f","signs.mb.json":"957431bb","plate_g1.webp":"50c6f11a","plate_g2.webp":"b640d70c","plate_h1.webp":"672747ff","plate_h3.webp":"c3dea7a6","plate_h5.webp":"5b334ee2","plate_h8.webp":"8e0a51cd","plate_ma.webp":"5682746e","end_h1.webp":"d8faaaa0","end_h3.webp":"551b07a6","end_h5.webp":"27c17215","end_h8.webp":"8a1ad19a","arch.webp":"3e723a04","champion.webp":"6a1c28de","elevator.webp":"3b126d75","places.webp":"ccf1b0ba","night.webp":"066827a6","paper.webp":"bd7d24c4","wall.webp":"3953af7b","wood.webp":"634bb7c7","icon.svg":"74bbe4ab"}</script>
+<script src="i18n.js?v=61e67903"></script>
+<script src="i18n.hk.js?v=282ecd35"></script>
+<script src="about.js?v=7d46c302"></script>
+<script src="three.min.js?v=9274bbce"></script>
+<script src="street.js?v=7726be55"></script>
+<script src="rally.js?v=64512786"></script>
+<script src="shop.js?v=98c59a21"></script>
+<script src="app.js?v=b1dc23df"></script>
 </body>
 </html>

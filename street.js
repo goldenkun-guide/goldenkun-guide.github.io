@@ -3,7 +3,7 @@
 window.Street = (() => {
 let T, R, S, cam, canvas, O, lite = false, swayOn = false, swT = 0, swSlow = 0, ox = 0, C = null, dirty = true, vis = true, calm = false, low = false, mob = false, lost = false, hour = null, E = { el: 30, jst: 12, night: 0 }, last = 0, hold = 0, off = 0, cur = "", tween = null, route = null, lastNear = "", U, sky, fade = 0, ready = false;
 const p = { x: 0, y: 0, a: 0, t: 0 }, q = { x: 0, y: 0, a: 0, t: 0 }, EYE = 1.56, chunks = {}, tex = {}, wait = [];
-const V3 = (x, y, z) => new T.Vector3(x, z, -y), cl = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), file = f => fetch(O.base + f).then(r => { if (!r.ok) throw f; return r; });
+const V3 = (x, y, z) => new T.Vector3(x, z, -y), cl = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), file = f => fetch(O.base + (O.ver ? O.ver(f) : f)).then(r => { if (!r.ok) throw f; return r; });
 
 // ---------- 着色 ----------
 const NOISE = `float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
