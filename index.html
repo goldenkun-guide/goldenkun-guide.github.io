@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Golden Gai Bar Guide（非公式）｜新宿ゴールデン街 酒場案内</title>
-<meta name="description" content="新宿ゴールデン街の酒場案内（非公式）。Unofficial guide to the bars of Shinjuku Golden Gai: hours, prices, where to find them. 非官方黃金街酒吧指南：營業時間、收費、位置。">
+<title>黄金君 Golden-kun｜Golden Gai Bar Map（非公式）</title>
+<meta name="description" content="新宿ゴールデン街の店さがし【非公式】。Unofficial guide to the bars of Shinjuku Golden Gai: hours, prices, where to find them. 黃金君的黃金街酒吧地圖：營業時間、收費、位置。">
 <link rel="canonical" href="https://goldenkun-guide.github.io/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://goldenkun-guide.github.io/"><meta property="og:title" content="Golden Gai Bar Guide（非公式）｜新宿ゴールデン街 酒場案内"><meta property="og:description" content="新宿ゴールデン街の酒場案内（非公式）。Unofficial guide to the bars of Shinjuku Golden Gai: hours, prices, where to find them. 非官方黃金街酒吧指南：營業時間、收費、位置。">
-<meta property="og:image" content="https://goldenkun-guide.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="夜のゴールデン街の路地 / An alley of Golden Gai at night">
+<meta property="og:type" content="website"><meta property="og:site_name" content="黄金君 Golden-kun"><meta property="og:url" content="https://goldenkun-guide.github.io/"><meta property="og:title" content="黄金君 Golden-kun｜Golden Gai Bar Map（非公式）"><meta property="og:description" content="新宿ゴールデン街の店さがし【非公式】。Unofficial guide to the bars of Shinjuku Golden Gai: hours, prices, where to find them. 黃金君的黃金街酒吧地圖：營業時間、收費、位置。">
+<meta property="og:image" content="https://goldenkun-guide.github.io/og-golden-kun.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="夜のゴールデン街の路地 / An alley of Golden Gai at night">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#191512">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,8 +19,8 @@
 <noscript><p style="padding:24px">この案内は JavaScript を使います。ブラウザーの設定で有効にしてください。<br>This guide needs JavaScript. 請開啟瀏覽器的 JavaScript。</p></noscript>
 <section id="scene">
  <canvas id="view" tabindex="0"></canvas>
- <header><div class="hd"><h1 class="arch"><span lang="ja">新宿ゴールデン街</span></h1><small data-t="unoff"></small></div><div class="hr"><button id="bookB" hidden></button><select id="lang" aria-label="Language"></select></div></header>
- <button id="bigB" aria-expanded="false"></button>
+ <header><div class="hd"><h1 class="arch"><span lang="ja">新宿ゴールデン街</span></h1><button class="kun" data-about><img src="icon.svg" alt=""><span data-t="unoff"></span></button></div><div class="hr"><button id="bookB" hidden></button><select id="lang" aria-label="Language"></select></div></header>
+ <div id="door"><button id="bigB" aria-expanded="false"></button><button id="abB" data-about></button></div>
  <div id="mini" hidden></div>
  <div id="load" role="status"></div>
  <div id="tip" hidden></div>
@@ -55,9 +55,11 @@
 <dialog id="room"></dialog>
 <dialog id="book"><button class="bx" data-bookx></button><section id="rally"></section></dialog>
 <button id="fly" hidden></button>
+<dialog id="about" aria-labelledby="abN"><button class="bx" data-aboutx></button><div id="abD"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="i18n.js"></script>
 <script src="i18n.hk.js"></script>
+<script src="about.js"></script>
 <script src="three.min.js"></script>
 <script src="street.js"></script>
 <script src="rally.js"></script>

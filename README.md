@@ -1,4 +1,4 @@
-# Golden Gai Bar Guide（非公式）
+# 黄金君 Golden-kun: Golden Gai Bar Map（非公式）
 
 https://goldenkun-guide.github.io/
 

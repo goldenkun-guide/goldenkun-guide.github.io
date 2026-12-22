@@ -1,0 +1,24 @@
+"use strict";
+// 简介与用法：黄金街是什么地方、这个网站怎样用、黄金君是谁。要按了才出来。
+// 史实出处：新宿ゴールデン街商店街振興組合「酒の習い」「街の歴史」、日文维基百科「新宿ゴールデン街」
+window.GGI.about = {
+hk: { b: "簡介與用法", n: "黃金君 Golden-kun", s: "黃金街酒吧地圖（非官方）",
+  h: "黃金街是甚麼地方", p: ["新宿黃金街（Golden Gai）位於歌舞伎町一丁目，就在花園神社旁邊。幾條窄巷之內，木造長屋一間貼着一間，約有300間小酒吧，不少只有10至15平方米左右，幾個人便坐滿。", "戰後，新宿站一帶的黑市攤檔被勒令遷走，部分在1950年前後搬到這裏，成為街區的起點。1958年後，這裏逐漸成為酒吧街，作家、編輯、電影人和劇場中人常在此聊到天亮。八十年代地價急升，不少店舖被收購，店主們合力守住了街區；踏入2000年代，新店陸續進駐。今天，五十年老店與新店在同一條巷內營業。"],
+  u: "怎樣使用這個網站", l: [["搜尋", "輸入店名、酒類或街名，例如「威士忌」。"], ["篩選", "點選「現正營業」、「免座位費」等條件；更多類型在「類別」之內。"], ["店舖詳情", "點選圖片，可查看營業時間、收費、位置、酒水與小食，以及店方的X和Instagram。"], ["3D街景", "按「走進3D街景」，便可在巷內走動；點選招牌，可查看該店。"], ["收藏與印章", "喜歡的店可以收藏，去過的店可以蓋印留念。"]],
+  w: "資料整理自公開來源，或已有變動，出發前請先查看店方帳戶。", r: "初次到訪須知", g: "關於黃金君", m: "黃金君喜歡這條街，所以整理了這份酒吧地圖。這是黃金君的個人網站，並非黃金街的官方網站。意見及更正，請到Instagram聯絡：" },
+zh: { b: "简介和用法", n: "黄金君 Golden-kun", s: "黄金街酒吧地图（非官方）",
+  h: "黄金街是什么地方", p: ["新宿黄金街（Golden Gai）在歌舞伎町一丁目，紧挨着花园神社。几条窄巷里，木造长屋一间贴着一间，大约有300家小酒吧，不少只有10到15平方米，几个人就坐满了。", "战后，新宿站一带的黑市摊位被勒令搬走，一部分在1950年前后搬到这里，这片街区由此开始。1958年以后，这里渐渐成了酒吧街，作家、编辑、电影人和剧场中人常在这里聊到天亮。八十年代地价飞涨，不少店被收购，店主们一起守住了这片街；进入2000年代，新店陆续开张。如今，五十年的老店和新店在同一条巷子里营业。"],
+  u: "这个网站怎么用", l: [["搜索", "输入店名、酒或街名，例如“威士忌”。"], ["筛选", "点“正在营业”“不收座位费”等条件；更多类型在“类型”里。"], ["店铺详情", "点图片，可以看营业时间、价钱、位置、酒水小吃，还有店家的X和Instagram。"], ["3D街景", "点“走进3D街景”，可以在巷子里走动；点招牌，可以看那家店。"], ["收藏和印章", "喜欢的店可以收藏，去过的店可以盖章留念。"]],
+  w: "资料整理自公开来源，可能已有变动，去之前请先看店家的账号。", r: "第一次去要知道的", g: "关于黄金君", m: "黄金君喜欢这条街，所以整理了这份酒吧地图。这是黄金君的个人网站，不是黄金街的官方网站。有意见或更正，请到 Instagram 联系：" },
+en: { b: "About", n: "黄金君 Golden-kun", s: "Golden Gai Bar Map (unofficial)",
+  h: "What is Golden Gai?", p: ["Shinjuku Golden Gai is a small quarter in Kabukicho 1-chome, right beside Hanazono Shrine. Along a few narrow alleys, wooden row houses hold about 300 tiny bars. Many are only 10 to 15 square metres and are full with a handful of guests.", "After the war, black-market stalls around Shinjuku Station were ordered to leave, and some moved here around 1950. That was the start of the quarter. From 1958 on it became a street of bars, where writers, editors, film people and stage people talked until morning. In the 1980s land prices soared and many bars were bought out, but the owners held on together. New bars have been moving in since the 2000s, and today fifty-year-old places and newcomers share the same alleys."],
+  u: "How to use this site", l: [["Search", "Type a bar name, a drink or a street, for example “whisky”."], ["Filter", "Tap “Open now”, “No cover” and so on. More kinds are under “Types”."], ["Bar details", "Tap a picture for opening hours, prices, location, drinks and food, and the bar’s own X and Instagram."], ["3D street", "Tap “Walk the street in 3D” to walk the alleys. Tap a sign to see that bar."], ["Save and stamp", "Save the bars you like, and stamp the ones you have been to."]],
+  w: "The details come from public sources and may have changed. Check the bar’s own account before you go.", r: "Before your first visit", g: "About Golden-kun", m: "Golden-kun loves this street and put this bar map together. It is Golden-kun’s own website, not an official site of Golden Gai. For comments and corrections, write on Instagram:" },
+ja: { b: "はじめての方へ", n: "黄金君 Golden-kun", s: "新宿ゴールデン街の店さがし【非公式】",
+  h: "ゴールデン街とは", p: ["新宿ゴールデン街は、歌舞伎町1丁目、花園神社のすぐ隣にあります。細い路地に木造長屋が並び、300軒ほどの小さな酒場がひしめいています。3坪から4坪半ほどの店が多く、数人で満席です。", "戦後、新宿駅のまわりの闇市が立ち退きを命じられ、その一部が1950年ごろにここへ移ってきたのが始まりです。1958年以降は酒場の街になり、作家や編集者、映画や演劇の人たちが朝まで語り合いました。1980年代の地上げで多くの店が姿を消しましたが、店主たちが力を合わせて街を守りました。2000年代からは新しい店も増え、いまは50年続く店と新しい店が同じ路地に並んでいます。"],
+  u: "このサイトの使い方", l: [["さがす", "店の名前、お酒、通りの名前を入れます。例：「ウイスキー」"], ["しぼる", "「営業中」「ノーチャージ」などを押します。ほかの種類は「種類」の中にあります。"], ["店を見る", "写真を押すと、営業時間、料金、場所、お酒とつまみ、店のXやInstagramが見られます。"], ["3Dの街", "「3Dで街を歩く」を押すと路地を歩けます。看板を押すと、その店が開きます。"], ["保存と印", "気に入った店は保存、行った店には印を押せます。"]],
+  w: "公開されている情報をまとめたもので、変わっていることもあります。行く前に店のアカウントをご確認ください。", r: "はじめて行く前に", g: "黄金君について", m: "この街が好きな黄金君が、店さがしの地図をまとめました。黄金君の個人サイトで、ゴールデン街の公式サイトではありません。ご意見やまちがいのお知らせは Instagram へ：" },
+ko: { b: "소개와 사용법", n: "黄金君 Golden-kun", s: "골든가이 바 지도(비공식)",
+  h: "골든가이는 어떤 곳인가요", p: ["신주쿠 골든가이는 가부키초 1초메, 하나조노 신사 바로 옆에 있습니다. 좁은 골목 몇 개에 목조 연립 가게가 다닥다닥 붙어 있고, 작은 바가 300곳쯤 모여 있습니다. 10~15제곱미터 남짓한 곳이 많아 몇 사람이면 자리가 찹니다.", "전쟁이 끝난 뒤 신주쿠역 주변의 암시장이 철거 명령을 받았고, 그 일부가 1950년 무렵 이곳으로 옮겨 온 것이 시작입니다. 1958년 이후에는 술집 거리가 되어 작가와 편집자, 영화인과 연극인이 밤새 이야기를 나누었습니다. 1980년대에는 땅값이 치솟아 많은 가게가 팔려 나갔지만, 주인들이 힘을 모아 거리를 지켰습니다. 2000년대부터 새 가게도 늘어, 지금은 50년 된 가게와 새 가게가 같은 골목에서 영업합니다."],
+  u: "이 사이트 사용법", l: [["검색", "가게 이름, 술, 골목 이름을 입력하세요. 예: ‘위스키’"], ["필터", "‘영업 중’, ‘자릿세 없음’ 등을 누르세요. 더 많은 종류는 ‘종류’에 있습니다."], ["가게 정보", "사진을 누르면 영업시간, 가격, 위치, 술과 안주, 가게의 X와 인스타그램을 볼 수 있습니다."], ["3D 골목", "‘3D로 골목 걷기’를 누르면 골목을 걸을 수 있습니다. 간판을 누르면 그 가게가 열립니다."], ["저장과 도장", "마음에 드는 가게는 저장하고, 다녀온 가게에는 도장을 찍으세요."]],
+  w: "공개된 자료를 정리한 것이라 달라졌을 수 있습니다. 가기 전에 가게 계정을 확인하세요.", r: "처음 가기 전에", g: "골든쿤 소개", m: "이 거리를 좋아하는 골든쿤이 바 지도를 정리했습니다. 골든쿤의 개인 사이트이며 골든가이의 공식 사이트가 아닙니다. 의견이나 수정할 내용은 인스타그램으로 알려 주세요:" } };

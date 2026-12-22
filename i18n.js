@@ -5,8 +5,8 @@ ui: {
 "zh": {
 "noPrice": "没有查到收费。坐下前先问清楚座位费。",
 "rUnk": "按公布时间计算；另有{n}家没有营业时间资料，判断不了。",
-"unoff": "非官方",
-"titleN": "新宿黄金街酒吧指南（非官方）",
+"unoff": "黄金君的酒吧地图 · 非官方",
+"titleN": "黄金君 Golden-kun｜黄金街酒吧地图（非官方）",
 "memoLoc": "只保存在这个浏览器里",
 "rLoc": "收藏、备注和印章只保存在这个浏览器里，清除网站数据就会消失，也不会转到别的设备。",
 "mine": "测试版（非官方）。因为喜欢这条街，所以整理了这份资料。发现错误、有建议，或店家希望修改、撤下资料，请到 Instagram 联系：",
@@ -178,8 +178,8 @@ ui: {
 "en": {
 "noPrice": "No prices found. Ask about the cover charge before you sit down.",
 "rUnk": "Based on published hours. {n} more bars have no hours on record.",
-"unoff": "Unofficial",
-"titleN": "Golden Gai bar guide (unofficial)",
+"unoff": "Golden-kun’s bar map · Unofficial",
+"titleN": "Golden-kun | Golden Gai Bar Map (unofficial)",
 "memoLoc": "Saved only in this browser",
 "rLoc": "Saved bars, notes and stamps are kept only in this browser. Clearing site data deletes them, and they do not move to other devices.",
 "mine": "Unofficial test version, made by someone who loves this street. For corrections or ideas, or if your bar wants its entry changed or removed, write on Instagram:",
@@ -351,8 +351,8 @@ ui: {
 "ja": {
 "noPrice": "料金は見つかっていません。席に着く前にチャージをご確認ください。",
 "rUnk": "公表されている時間で判定。ほかに営業時間が不明の店が{n}軒あります。",
-"unoff": "非公式",
-"titleN": "新宿ゴールデン街 酒場案内（非公式）",
+"unoff": "黄金君の店さがし・非公式",
+"titleN": "黄金君 Golden-kun｜新宿ゴールデン街の店さがし【非公式】",
 "memoLoc": "このブラウザーにだけ保存されます",
 "rLoc": "保存した店、メモ、印はこのブラウザーにだけ残ります。サイトのデータを消すとなくなり、別の端末には移りません。",
 "mine": "お試し版（非公式）です。この街が好きで作りました。まちがいやご意見、お店の方からの修正・掲載取りやめのご希望は Instagram へ：",
@@ -524,8 +524,8 @@ ui: {
 "ko": {
 "noPrice": "요금을 찾지 못했습니다. 앉기 전에 자릿세를 확인하세요.",
 "rUnk": "공개된 시간 기준입니다. 영업시간을 모르는 가게가 {n}곳 더 있습니다.",
-"unoff": "비공식",
-"titleN": "신주쿠 골든가이 바 안내(비공식)",
+"unoff": "골든쿤의 바 지도 · 비공식",
+"titleN": "골든쿤 Golden-kun｜골든가이 바 지도(비공식)",
 "memoLoc": "이 브라우저에만 저장됩니다",
 "rLoc": "저장한 가게, 메모, 도장은 이 브라우저에만 남습니다. 사이트 데이터를 지우면 사라지고 다른 기기로 옮겨지지 않습니다.",
 "mine": "비공식 시험판입니다. 이 거리가 좋아서 만들었습니다. 틀린 내용이나 의견, 가게 측의 수정·삭제 요청은 인스타그램으로:",
