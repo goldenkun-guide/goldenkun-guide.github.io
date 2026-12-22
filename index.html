@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Golden Gai Bar Guide（非公式）｜新宿ゴールデン街 酒場案内</title>
+<meta name="description" content="新宿ゴールデン街の酒場案内（非公式）。Unofficial guide to the bars of Shinjuku Golden Gai: hours, prices, where to find them. 非官方黃金街酒吧指南：營業時間、收費、位置。">
+<link rel="canonical" href="https://goldenkun-guide.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://goldenkun-guide.github.io/"><meta property="og:title" content="Golden Gai Bar Guide（非公式）｜新宿ゴールデン街 酒場案内"><meta property="og:description" content="新宿ゴールデン街の酒場案内（非公式）。Unofficial guide to the bars of Shinjuku Golden Gai: hours, prices, where to find them. 非官方黃金街酒吧指南：營業時間、收費、位置。">
+<meta property="og:image" content="https://goldenkun-guide.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="夜のゴールデン街の路地 / An alley of Golden Gai at night">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#191512">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Serif+HK:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Klee+One:wght@400;600&family=Shippori+Mincho+B1:wght@400;700&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Alegreya+Sans:wght@400;700&family=Dela+Gothic+One&family=Yuji+Syuku&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Serif+HK:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Klee+One:wght@400;600&family=Shippori+Mincho+B1:wght@400;700&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Alegreya+Sans:wght@400;700&family=Dela+Gothic+One&family=Yuji+Syuku&display=swap"></noscript>
+<link rel="stylesheet" href="kai.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<noscript><p style="padding:24px">この案内は JavaScript を使います。ブラウザーの設定で有効にしてください。<br>This guide needs JavaScript. 請開啟瀏覽器的 JavaScript。</p></noscript>
+<section id="scene">
+ <canvas id="view" tabindex="0"></canvas>
+ <header><div class="hd"><h1 class="arch"><span lang="ja">新宿ゴールデン街</span></h1><small data-t="unoff"></small></div><div class="hr"><button id="bookB" hidden></button><select id="lang" aria-label="Language"></select></div></header>
+ <button id="bigB" aria-expanded="false"></button>
+ <div id="mini" hidden></div>
+ <div id="load" role="status"></div>
+ <div id="tip" hidden></div>
+ <div id="trail" hidden></div>
+ <div id="cap" hidden></div>
+ <div id="spots"></div>
+ <div class="foot">
+  <div class="near" id="near"></div>
+  <div class="ctl">
+   <div class="time"><button id="nowB"></button><input type="range" id="clock" min="0" max="1439" step="5"><output id="clockT"></output></div>
+   <div class="walk"><button id="lft"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg></button><button id="bck" aria-label="back"><svg viewBox="0 0 24 24"><path d="M12 19V6m-6 7 6 6 6-6"/></svg></button><button id="fwd" aria-label="forward"><svg viewBox="0 0 24 24"><path d="M12 5v14m-6-8 6-6 6 6"/></svg></button><button id="rgt"><svg viewBox="0 0 24 24"><path d="m15 6 5 5-5 5M20 11H10a6 6 0 0 0-6 6v1"/></svg></button></div>
+  </div>
+ </div>
+</section>
+<main>
+ <div class="tool" role="search"><div class="bx1"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input type="search" id="q" autocomplete="off" enterkeyhint="search"></label><button id="kinds" aria-expanded="false" aria-controls="chips"></button></div></div>
+ <div id="quick"></div>
+ <div id="chips" hidden></div>
+ <nav id="streets"></nav>
+ <i id="edge" aria-hidden="true"></i>
+ <div class="cl"><p id="count" aria-live="polite"></p><button id="saved"></button><button id="three"></button></div>
+ <div id="list"></div>
+</main>
+<section class="map"><h2 data-t="plan"></h2><div class="scroll"><div id="map"></div></div><p id="mapN" data-t="planP"></p></section>
+<section class="rx"><p><span data-t="rIntro"></span> <span id="locN"></span></p><button id="bookL"></button></section>
+<footer>
+ <section id="newsS"><h2 data-t="news"></h2><ul id="news"></ul></section>
+ <section><h2 data-t="rules"></h2><ol id="rules"></ol></section>
+ <section><h2 data-t="src"></h2><p id="srcNote"></p><p id="srcs"></p><p id="updAt"></p></section>
+ <p class="ask"><span data-t="mine"></span> <a href="https://www.instagram.com/goldenkun.guide" target="_blank" rel="noopener">@goldenkun.guide</a></p>
+</footer>
+<dialog id="room"></dialog>
+<dialog id="book"><button class="bx" data-bookx></button><section id="rally"></section></dialog>
+<button id="fly" hidden></button>
+<div id="toast" role="status" hidden></div>
+<script src="i18n.js"></script>
+<script src="i18n.hk.js"></script>
+<script src="three.min.js"></script>
+<script src="street.js"></script>
+<script src="rally.js"></script>
+<script src="shop.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
