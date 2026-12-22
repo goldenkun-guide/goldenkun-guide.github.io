@@ -17,22 +17,23 @@
 </head>
 <body>
 <noscript><p style="padding:24px">この案内は JavaScript を使います。ブラウザーの設定で有効にしてください。<br>This guide needs JavaScript. 請開啟瀏覽器的 JavaScript。</p></noscript>
+<header id="top"><button class="kun" data-about><img src="icon.svg" alt=""><span><b data-t="kunT"></b><small data-t="kunS"></small></span></button><div class="hr"><button id="bookB" hidden></button><button id="abB" data-about></button><select id="lang" aria-label="Language"></select></div></header>
 <section id="scene">
- <canvas id="view" tabindex="0"></canvas>
- <header><div class="hd"><h1 class="arch"><span lang="ja">新宿ゴールデン街</span></h1><button class="kun" data-about><img src="icon.svg" alt=""><span data-t="unoff"></span></button></div><div class="hr"><button id="bookB" hidden></button><select id="lang" aria-label="Language"></select></div></header>
- <div id="door"><button id="bigB" aria-expanded="false"></button><button id="abB" data-about></button></div>
- <div id="mini" hidden></div>
- <div id="load" role="status"></div>
- <div id="tip" hidden></div>
- <div id="trail" hidden></div>
- <div id="cap" hidden></div>
- <div id="spots"></div>
+ <h1 class="sr" data-t="titleN"></h1>
+ <div id="pic">
+  <canvas id="view" tabindex="0"></canvas>
+  <button id="bigB" aria-expanded="false"></button>
+  <div id="load" role="status"></div>
+  <div id="tip" hidden></div>
+ </div>
  <div class="foot">
+  <div id="trail" hidden></div>
   <div class="near" id="near"></div>
-  <div class="ctl">
-   <div class="time"><button id="nowB"></button><input type="range" id="clock" min="0" max="1439" step="5"><output id="clockT"></output></div>
-   <div class="walk"><button id="lft"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg></button><button id="bck" aria-label="back"><svg viewBox="0 0 24 24"><path d="M12 19V6m-6 7 6 6 6-6"/></svg></button><button id="fwd" aria-label="forward"><svg viewBox="0 0 24 24"><path d="M12 5v14m-6-8 6-6 6 6"/></svg></button><button id="rgt"><svg viewBox="0 0 24 24"><path d="m15 6 5 5-5 5M20 11H10a6 6 0 0 0-6 6v1"/></svg></button></div>
-  </div>
+  <div id="mini" hidden></div>
+  <div class="walk"><button id="lft"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg></button><button id="bck" aria-label="back"><svg viewBox="0 0 24 24"><path d="M12 19V6m-6 7 6 6 6-6"/></svg></button><button id="fwd" aria-label="forward"><svg viewBox="0 0 24 24"><path d="M12 5v14m-6-8 6-6 6 6"/></svg></button><button id="rgt"><svg viewBox="0 0 24 24"><path d="m15 6 5 5-5 5M20 11H10a6 6 0 0 0-6 6v1"/></svg></button></div>
+  <div class="time"><button id="nowB"></button><output id="clockT"></output><input type="range" id="clock" min="0" max="1439" step="5"></div>
+  <div id="spots"></div>
+  <div id="cap" hidden></div>
  </div>
 </section>
 <main>

@@ -72,3 +72,4 @@
 @media(prefers-reduced-motion:reduce){.cover canvas.on{animation:none}}
 #room article{outline:0} .ttl h2{align-self:end}
 .act span{white-space:nowrap}@media(max-width:760px){.act :is(button,a){font-size:15px}}@media(max-width:400px){.act svg{display:none}#room .act .cl svg{display:block}}
+#room .kpn{margin-top:22px;font-size:14px}

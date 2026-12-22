@@ -46,6 +46,7 @@ function html(b) {
    ${P[1]}
    <section><h3>${t("memo")}</h3><textarea id="memo" aria-label="${t("memo")}" placeholder="${t(c.local ? "memoLoc" : "memoPh")}">${esc(m.note)}</textarea></section>
    ${P[0]}
+   ${c.local ? `<p class="dim kpn">${t("rLoc")}</p>` : ""}
    <footer>${s.g ? `<p>${t("gen")}</p>` : ""}<p>${esc(t(b.v >= "2026-08" ? "s8" : b.v >= "2026-04" ? "s4" : "s2"))}</p>${c.scene ? `<p>${t("shotN")}</p>` : ""}${(b.r || []).length ? `<details><summary>${t("more")}</summary>${b.r.map(([a, u]) => safe(u) && `<a href="${safe(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join("")}</details>` : ""}<p class="ask">${t("wrong")} <a href="https://www.instagram.com/goldenkun.guide" target="_blank" rel="noopener">@goldenkun.guide</a></p></footer>
   </div>
   <div class="act"><button data-keep aria-pressed="${!!m.keep}">${icon("heart")}<span>${t(m.keep ? "kept" : "keep")}</span></button><a href="${gm}" target="_blank" rel="noopener">${icon("map")}<span>${t("gmap")}</span></a>${c.scene ? `<button data-go3>${icon("walk")}<span>${t("go3")}</span></button>` : ""}<button class="cl" data-x aria-label="${t("close")}"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
