@@ -11,9 +11,9 @@
 <link rel="icon" href="icon.svg?v=74bbe4ab" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png?v=c7439884">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="kai.css?v=8f89886d"><link rel="stylesheet" href="style.css?v=1e47b64e">
-<link rel="stylesheet" href="shop.css?v=838c9318">
-<link rel="preload" href="bars.json?v=53008120" as="fetch" crossorigin>
+<link rel="stylesheet" href="kai.css?v=4e5527f2"><link rel="stylesheet" href="style.css?v=c274beea">
+<link rel="stylesheet" href="shop.css?v=ae63037e">
+<link rel="preload" href="bars.json?v=59fdcec1" as="fetch" crossorigin>
 </head>
 <body>
 <noscript><p style="margin:0;padding:24px;background:#fbf8f1;color:#1d1a18">この案内は JavaScript を使います。ブラウザーの設定で有効にしてください。<br>This guide needs JavaScript. 請開啟瀏覽器的 JavaScript。</p></noscript>
@@ -24,7 +24,6 @@
   <canvas id="view" tabindex="-1"></canvas>
   <button id="bigB" aria-expanded="false"></button>
   <div id="load" role="status"></div>
-  <div id="tip" hidden></div>
  </div>
  <div class="foot">
   <div id="trail" hidden></div>
@@ -41,7 +40,7 @@
  <div id="quick"></div>
  <div id="chips" hidden></div>
  <nav id="streets"></nav>
- <div class="cl"><p id="count" aria-live="polite"></p><button id="saved"></button><button id="three"></button></div>
+ <div class="cl"><div class="cr"><button id="saved"></button><button id="three"></button></div><p id="count" aria-live="polite"></p></div>
  <a class="skip" href="#plan" data-map data-t="map"></a>
  <div id="list"><p class="none" id="wait">読み込み中… Loading… 載入中… 加载中… 불러오는 중…</p></div>
 </main>
@@ -62,15 +61,15 @@
 // 等太久，或有程式檔載不到：名錄的位置給一個重新載入的連結
 { const more = () => { const w = document.getElementById("wait"); if (w && !w.querySelector("a")) w.insertAdjacentHTML("beforeend", ' <a href="" onclick="location.reload();return false">もう一度 / Reload / 重新載入 / 重新加载 / 다시 시도</a>'); }; addEventListener("error", e => { if (e.target?.tagName === "SCRIPT") more(); }, true); setTimeout(more, 15000); }
 </script>
-<script>window.GV={"bars.json":"53008120","news.json":"4f9064a5","rally.json":"6c918167","city.json":"3462d15b","signs.json":"6d16099f","text.zh.json":"5acc5ef8","text.hk.json":"3724c49a","text.en.json":"9e01d548","text.ja.json":"eada1ff0","text.ko.json":"a7992a84","pk_d0.json":"ed7bd6e5","pk_d1.json":"9f721382","pk_d2.json":"0e5f5970","pk_d3.json":"fe2075c2","pk_d4.json":"67ad0868","pk_d5.json":"73885e87","pk_d6.json":"1a173471","pk_m0.json":"c999d087","pk_m1.json":"5da7d102","pk_m2.json":"a8bef08e","c_city.json":"9d781d6f","c_east.json":"f02cacfa","c_g1.json":"a3635e7a","c_g2.json":"bd0f1d08","c_gate.json":"d3d5edbb","c_h1.json":"09af2ddf","c_h3.json":"035fad04","c_h5.json":"9c05fe47","c_h8.json":"15687a4e","c_jinja.json":"6b738d0d","c_ma.json":"924bdde2","c_west.json":"dfb78342","c_yu.json":"78928600","l_city_lamp.webp":"e8b1fb0e","l_city_probe.webp":"a75e0899","l_city_sky.webp":"68bd89f8","l_east_lamp.webp":"8d4167cc","l_east_probe.webp":"e6de70a0","l_east_sky.webp":"d2f11545","l_g1_lamp.webp":"098f5777","l_g1_probe.webp":"91828790","l_g1_sky.webp":"c0680b02","l_g2_lamp.webp":"c4b220a6","l_g2_probe.webp":"aa9e9912","l_g2_sky.webp":"5655bbf2","l_gate_lamp.webp":"3fdd3f32","l_gate_probe.webp":"beaa1b81","l_gate_sky.webp":"a3a235b7","l_h1_lamp.webp":"84f4f299","l_h1_probe.webp":"901cdfd0","l_h1_sky.webp":"7ae735bd","l_h3_lamp.webp":"98cc5c91","l_h3_probe.webp":"57200369","l_h3_sky.webp":"b01f3c30","l_h5_lamp.webp":"f7dad89d","l_h5_probe.webp":"1b07d4d8","l_h5_sky.webp":"6a31cada","l_h8_lamp.webp":"12163256","l_h8_probe.webp":"215cb38c","l_h8_sky.webp":"12985a20","l_jinja_lamp.webp":"da09258a","l_jinja_probe.webp":"0ec7228f","l_jinja_sky.webp":"bb2a828a","l_ma_lamp.webp":"6840edcb","l_ma_probe.webp":"b2f01933","l_ma_sky.webp":"027bd33e","l_west_lamp.webp":"bbaf12ff","l_west_probe.webp":"de51ce3d","l_west_sky.webp":"59fef6ef","l_yu_lamp.webp":"4b383a52","l_yu_probe.webp":"f9e72665","l_yu_sky.webp":"b56dff7f","signs.g1.json":"64c61f8c","signs.g2.json":"6120ba33","signs.h1.json":"fdda3af7","signs.h3.json":"07139be2","signs.h5.json":"f357faf7","signs.h8.json":"00f56c9a","signs.ma.json":"e8170a4f","signs.mb.json":"957431bb","night.webp":"066827a6","paper.webp":"bd7d24c4","wall.webp":"3953af7b","wood.webp":"634bb7c7","icon.svg":"74bbe4ab","arch.webp":"3e723a04","champion.webp":"6a1c28de","elevator.webp":"3b126d75","end_h1.webp":"d8faaaa0","end_h3.webp":"551b07a6","end_h5.webp":"27c17215","end_h8.webp":"8a1ad19a","places.webp":"ccf1b0ba","plate_g1.webp":"50c6f11a","plate_g2.webp":"b640d70c","plate_h1.webp":"672747ff","plate_h3.webp":"c3dea7a6","plate_h5.webp":"5b334ee2","plate_h8.webp":"8e0a51cd","plate_ma.webp":"5682746e"}</script>
-<script src="i18n.js?v=192ebabd"></script>
-<script src="i18n.hk.js?v=2c78b3bf"></script>
+<script>window.GV={"bars.json":"59fdcec1","news.json":"4f9064a5","rally.json":"f1da03e6","city.json":"3462d15b","signs.json":"6d16099f","text.zh.json":"caf13d74","text.hk.json":"1eaa0ab7","text.en.json":"a1710b92","text.ja.json":"a93c9737","text.ko.json":"ac7f3314","pk_d0.json":"ed7bd6e5","pk_d1.json":"9f721382","pk_d2.json":"0e5f5970","pk_d3.json":"fe2075c2","pk_d4.json":"67ad0868","pk_d5.json":"73885e87","pk_d6.json":"1a173471","pk_m0.json":"c999d087","pk_m1.json":"5da7d102","pk_m2.json":"a8bef08e","c_city.json":"9d781d6f","c_east.json":"f02cacfa","c_g1.json":"a3635e7a","c_g2.json":"bd0f1d08","c_gate.json":"d3d5edbb","c_h1.json":"09af2ddf","c_h3.json":"035fad04","c_h5.json":"9c05fe47","c_h8.json":"15687a4e","c_jinja.json":"6b738d0d","c_ma.json":"924bdde2","c_west.json":"dfb78342","c_yu.json":"78928600","l_city_lamp.webp":"e8b1fb0e","l_city_probe.webp":"a75e0899","l_city_sky.webp":"68bd89f8","l_east_lamp.webp":"8d4167cc","l_east_probe.webp":"e6de70a0","l_east_sky.webp":"d2f11545","l_g1_lamp.webp":"098f5777","l_g1_probe.webp":"91828790","l_g1_sky.webp":"c0680b02","l_g2_lamp.webp":"c4b220a6","l_g2_probe.webp":"aa9e9912","l_g2_sky.webp":"5655bbf2","l_gate_lamp.webp":"3fdd3f32","l_gate_probe.webp":"beaa1b81","l_gate_sky.webp":"a3a235b7","l_h1_lamp.webp":"84f4f299","l_h1_probe.webp":"901cdfd0","l_h1_sky.webp":"7ae735bd","l_h3_lamp.webp":"98cc5c91","l_h3_probe.webp":"57200369","l_h3_sky.webp":"b01f3c30","l_h5_lamp.webp":"f7dad89d","l_h5_probe.webp":"1b07d4d8","l_h5_sky.webp":"6a31cada","l_h8_lamp.webp":"12163256","l_h8_probe.webp":"215cb38c","l_h8_sky.webp":"12985a20","l_jinja_lamp.webp":"da09258a","l_jinja_probe.webp":"0ec7228f","l_jinja_sky.webp":"bb2a828a","l_ma_lamp.webp":"6840edcb","l_ma_probe.webp":"b2f01933","l_ma_sky.webp":"027bd33e","l_west_lamp.webp":"bbaf12ff","l_west_probe.webp":"de51ce3d","l_west_sky.webp":"59fef6ef","l_yu_lamp.webp":"4b383a52","l_yu_probe.webp":"f9e72665","l_yu_sky.webp":"b56dff7f","signs.g1.json":"64c61f8c","signs.g2.json":"6120ba33","signs.h1.json":"fdda3af7","signs.h3.json":"07139be2","signs.h5.json":"f357faf7","signs.h8.json":"00f56c9a","signs.ma.json":"e8170a4f","signs.mb.json":"957431bb","night.webp":"066827a6","paper.webp":"bd7d24c4","wall.webp":"3953af7b","wood.webp":"634bb7c7","icon.svg":"74bbe4ab","arch.webp":"3e723a04","champion.webp":"6a1c28de","elevator.webp":"3b126d75","end_h1.webp":"d8faaaa0","end_h3.webp":"551b07a6","end_h5.webp":"27c17215","end_h8.webp":"8a1ad19a","places.webp":"ccf1b0ba","plate_g1.webp":"50c6f11a","plate_g2.webp":"b640d70c","plate_h1.webp":"672747ff","plate_h3.webp":"c3dea7a6","plate_h5.webp":"5b334ee2","plate_h8.webp":"8e0a51cd","plate_ma.webp":"5682746e"}</script>
+<script src="i18n.js?v=b3830a75"></script>
+<script src="i18n.hk.js?v=11b1477a"></script>
 <script src="about.js?v=4f82dc45"></script>
 <script type="later" src="three.min.js?v=9274bbce"></script>
 <script type="later" src="street.js?v=7726be55"></script>
 <script src="find.js?v=82ace50a"></script>
-<script src="rally.js?v=68e11232"></script>
-<script src="shop.js?v=ad23bf84"></script>
-<script src="app.js?v=94eb1e9f"></script>
+<script src="rally.js?v=1228cadc"></script>
+<script src="shop.js?v=c1bebf48"></script>
+<script src="app.js?v=42a85446"></script>
 </body>
 </html>
