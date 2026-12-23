@@ -138,7 +138,7 @@ dialog{width:min(640px,100vw);max-width:none;height:100%;max-height:none;margin:
 .ties .do .b{height:auto;min-height:48px;max-width:100%;padding:8px 16px;white-space:normal;text-align:left} .ties .do small{margin-left:8px;font-size:14px;white-space:nowrap}
 @media(max-width:760px){.track em.nx s{display:block!important}.track em.nx+em s{display:none!important}}
 /* 標題兩行長短相若；內文最後一行不剩一個字，標點和小字不放行首 */
-h2,h3,h4,.route>p,.tasks p{text-wrap:balance!important}:root:is(:lang(zh),:lang(ja)) body,[lang=ja]{line-break:strict}p,dd,li,#count small,#toast{text-wrap:pretty}body{text-autospace:normal;text-spacing-trim:trim-start}:root:is(:lang(ko),:lang(en)) body{word-break:keep-all;overflow-wrap:break-word}:root:is(:lang(ko),:lang(en)) :is(.stop b,.book small,#srcs a,.near span){word-break:normal}:root:lang(ja) :is(h2,h3,h4,b:not(.it>b,.stop b,.nb b),.lead,.first){word-break:auto-phrase}:is(.stop b,.book small,.near span,.nb b){text-wrap:balance}
+h2,h3,h4,.route>p,.tasks p{text-wrap:balance!important}:root:is(:lang(zh),:lang(ja)) body,[lang=ja]{line-break:strict}@supports(word-break:auto-phrase){p,dd,li,#count small,#toast{text-wrap:pretty}body{text-autospace:normal;text-spacing-trim:trim-start}}:root:is(:lang(ko),:lang(en)) body{word-break:keep-all;overflow-wrap:break-word}:root:is(:lang(ko),:lang(en)) :is(.stop b,.book small,#srcs a,.near span){word-break:normal}:root:lang(ja) :is(h2,h3,h4,b:not(.it>b,.stop b,.nb b),.lead,.first){word-break:auto-phrase}:is(.stop b,.book small,.near span,.nb b){text-wrap:balance}
 .gn{display:block;max-width:46em;font-size:14px;line-height:1.5;color:var(--mute)}
 @media(max-width:760px){.tile{aspect-ratio:16/11}}
 /* 简介与用法 */
