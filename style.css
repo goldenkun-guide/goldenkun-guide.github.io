@@ -17,7 +17,7 @@ h2{font:var(--hw) 27px/1.3 var(--s)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* 顶上一条：黄金君、说明、语言。街景上面不再叠任何牌子 */
 #top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(16px,calc((100% - 1240px)/2),3vw);background:var(--nt);color:#f6eddd}
-.kun{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left}.kun img{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px #f3eadb3d}.kun b{display:block;font:700 18px/1.25 var(--m);white-space:nowrap}.kun>span{min-width:0}.kun small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1.35;color:#c3b6a3;white-space:nowrap}.kun:hover b{color:#f2694a}
+.kun{display:flex;flex:0 1 auto;align-items:center;gap:10px;min-width:0;min-height:44px;text-align:left}.kun img{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px #f3eadb3d}.kun b{display:block;overflow:hidden;font:700 18px/1.25 var(--m);white-space:nowrap;text-overflow:ellipsis}.kun>span{min-width:0}.kun small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1.35;color:#c3b6a3;white-space:nowrap}.kun:hover b{color:#f2694a}
 .hr{flex:none;display:flex;align-items:center;gap:4px}#bookB[hidden]{display:none}#bookB{display:flex;align-items:center;gap:6px;height:44px;padding:0 8px;font-size:14px}#bookB svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}#bookB span{display:none}#bookB b{font-weight:400;font-variant-numeric:lining-nums}#abB{height:44px;padding:0 10px;font-size:15px;white-space:nowrap}:is(#bookB,#abB):hover{color:#f2694a}#top :focus-visible{outline-color:#f2694a}
 #lang{height:40px;padding:0 24px 0 8px;border:0;border-radius:0;-webkit-appearance:none;appearance:none;background:none;color:inherit;font-size:15px;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(-45deg,#0000 50%,currentColor 50%);background-size:5px 5px;background-position:right 11px top 18px,right 6px top 18px;background-repeat:no-repeat}#lang option{background:#fffdf6;color:#1d1a18}
 /* 街景：整幅留给画面，只有右下角一个小掣；放大后所有控制都在画面下面 */
@@ -39,9 +39,10 @@ h2{font:var(--hw) 27px/1.3 var(--s)}
 #spots{grid-area:spots;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#spots button{flex:none;min-height:40px;padding:0 12px;background:#f3eadb14;color:#f3eadb;font-size:15px;white-space:nowrap}#spots button:hover{background:#f3eadb29}#spots [aria-pressed=true]{background:#fffdf6;color:#1d1a18}
 @media(max-width:1000px){.foot{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"trail trail trail" "near near mini" "walk time time" "spots spots spots" "cap cap cap";gap:10px 14px;padding-block:12px}.near{display:grid;gap:6px;align-content:center;align-self:stretch}.near div{flex-wrap:nowrap}.near i{flex:none;min-width:1.6em}.time{white-space:nowrap}.time input{width:100%}.walk{gap:6px}.walk button{width:48px;height:48px}}
 @media(max-width:760px){#pic{height:clamp(230px,39svh,340px)}#scene.big #pic{height:calc(100svh - 236px - var(--more,0px));min-height:230px}#scene:has(#cap:not([hidden])){--more:118px}#scene:has(#trail:not([hidden])){--more:132px}#top{padding-block:6px}.kun{gap:9px}.kun img{width:38px;height:38px}.kun b{font-size:17px}.kun small{font-size:12px}#mini{width:70px}.near b,.near span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-@media(max-width:420px){#abB{width:40px;padding:0;font-size:0}#abB::before{content:"?";display:grid;place-items:center;width:26px;height:26px;margin:auto;border:1.5px solid currentColor;border-radius:50%;font:700 15px/1 var(--f)}}
+@media(max-width:480px){#lang{font-size:14px}:root:lang(en) .kun b{font-size:15px}#abB{width:40px;padding:0;font-size:0}#abB::before{content:"?";display:grid;place-items:center;width:26px;height:26px;margin:auto;border:1.5px solid currentColor;border-radius:50%;font:700 15px/1 var(--f)}}
 .hr:has(#bookB:not([hidden])) #abB{display:none}
-@media(max-width:360px){#abB{display:none}#top{gap:6px}.kun{gap:7px;min-width:0}.kun img{width:34px;height:34px}.kun b{font-size:14.5px}.kun small{font-size:11px}#lang{font-size:14px;padding:0 18px 0 2px;background-position:right 7px top 18px,right 2px top 18px}.foot{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"trail trail" "near mini" "walk walk" "time time" "spots spots" "cap cap"}.walk{justify-content:space-between}#scene.big #pic{height:calc(100svh - 290px - var(--more,0px));min-height:200px}}
+@media(max-width:335px){:root:lang(en) .kun b{font-size:12px!important}}
+@media(max-width:360px){#abB{width:34px}#top{gap:4px;padding-inline:12px}:root:lang(en) .kun b{font-size:13px}.kun{gap:7px;min-width:0}.kun img{width:34px;height:34px}.kun b{font-size:14.5px}.kun small{font-size:11px}#lang{font-size:14px;padding:0 18px 0 2px;background-position:right 7px top 18px,right 2px top 18px}.foot{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"trail trail" "near mini" "walk walk" "time time" "spots spots" "cap cap"}.walk{justify-content:space-between}#scene.big #pic{height:calc(100svh - 290px - var(--more,0px));min-height:200px}}
 /* 查资料：街景的夜色一直铺到街道标签，搜索框是夜色里的一格，只有招牌发亮；往下滚时平躺在纸上，只留一条细线 */
 main{padding-block:0 64px}
 .tool{--ti:#f6eddd;--tp:#c3b6a3;--tl:#f3eadb3d;--tr:#f2694a;position:sticky;top:0;z-index:5;margin:-1px calc(50% - 50vw) 0;padding:10px calc(50vw - 50%) 12px;background:var(--nt)}
@@ -53,7 +54,7 @@ main{padding-block:0 64px}
 #quick,#chips,#streets{margin:-1px calc(50% - 50vw) 0;padding-inline:calc(50vw - 50%);background:var(--nt)}
 #quick{display:flex;flex-wrap:wrap;gap:6px;padding-block:1px 5px}#quick button{flex:none;min-height:42px;padding:0 13px;background:#f3eadb14;color:#f3eadb;font-size:15px;white-space:nowrap}#quick button:hover{background:#f3eadb29}#quick [aria-pressed=true]{background:var(--rf);color:#fff}#quick button:disabled{opacity:.45;cursor:default}:is(#quick,#chips) small{margin-left:6px;opacity:.7;font-size:13px;font-variant-numeric:lining-nums tabular-nums}
 /* 类别像酒单那样排成两栏，名字和数目各自对齐 */
-#chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 20px;padding-block:4px 12px}#chips{scroll-margin-top:80px}#chips[hidden]{display:none}#chips button{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:#f3eadb;border-bottom:1px solid #f3eadb1f;font-size:15px;line-height:1.3;text-align:left;word-break:keep-all}#chips button:hover{border-color:#f3eadb80}#chips [aria-pressed=true]{color:#ff9176;border-color:var(--red)}
+#chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 20px;padding-block:4px 12px}#chips{scroll-margin-top:120px}#chips[hidden]{display:none}#chips button{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:#f3eadb;border-bottom:1px solid #f3eadb1f;font-size:15px;line-height:1.3;text-align:left;word-break:keep-all}#chips button:hover{border-color:#f3eadb80}#chips [aria-pressed=true]{color:#ff9176;border-color:var(--red)}
 #streets{border-bottom:1px solid var(--nb);display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
 #streets button{flex:none;min-height:50px;color:#c3b6a3;border-bottom:3px solid #0000;white-space:nowrap}#streets button:hover{color:#fff}#streets [aria-pressed=true]{color:#fff;border-color:var(--red);font-weight:var(--bw)}
 .b{min-height:48px;padding:0 16px;border:1px solid var(--line);background:var(--pn);white-space:nowrap}.b:hover{border-color:var(--ink)}.b:is([aria-expanded=true],[aria-pressed=true]){background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -134,3 +135,26 @@ h2,h3,h4{text-wrap:balance}body{text-autospace:normal}:root:lang(ko) body{word-b
 /* 打字时的店名建议 */
 #sug{position:absolute;z-index:1;left:0;top:100%;width:min(100%,560px);max-height:min(62vh,430px);overflow-y:auto;background:#29241f;color:#f6eddd;box-shadow:inset 0 0 0 1px #f3eadb3d,0 14px 30px #0009;overscroll-behavior:contain}#sug li+li{border-top:1px solid #f3eadb1f}#sug button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 14px;text-align:left;color:inherit}#sug button::before{content:none}#sug button:is(:hover,:focus-visible){background:#f3eadb1a;color:#fff}#sug img{flex:none;width:52px;height:38px;object-fit:contain}#sug span{min-width:0}#sug b{display:block;line-height:1.35}#sug small{display:block;font-size:13.5px;line-height:1.4;color:#c3b6a3}#sug [data-all]{justify-content:center;min-height:46px;font-size:15px;color:#ffb99f}#sug .nr{padding:8px 14px 6px;font-size:13.5px;color:#c3b6a3}
 #count .fo button{display:inline-block;margin-right:10px;font-weight:700}#list .ask{margin-top:26px;font-size:15px;color:var(--mute)}#list .none+.ask{margin-top:-14px}
+
+/* 名錄未到之前先留位，不會跳動 */
+#quick:empty{min-height:48px}#streets:empty{min-height:51px}.cl:has(#count:empty){min-height:44px}#wait a{color:var(--red)}#list>.b{margin-bottom:30px}
+/* 招牌未到時不露出空框 */
+img[data-k]{visibility:hidden}
+#lang:disabled{opacity:.45}
+/* 街景等人按了才載：照片和掣留着 */
+#scene.idle #bigB{display:flex}#scene.idle #pic{cursor:zoom-in}
+/* 關着門的店，圓點是空心的；讀屏另有文字 */
+.ft .f-off i{background:none;box-shadow:inset 0 0 0 2px var(--dot)}
+/* 街名列的「地圖」、跳過名錄的連結 */
+#streets a{flex:none;display:flex;align-items:center;gap:5px;min-height:50px;color:#c3b6a3;border-bottom:3px solid #0000;white-space:nowrap;text-decoration:none}#streets a:hover{color:#fff}#streets svg{width:17px;height:17px;fill:none;stroke:#f2694a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.skip{display:inline-block;margin-bottom:12px;color:var(--red);text-decoration:underline;text-underline-offset:3px}.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:is(#count,#plan):focus{outline:0}
+.plan.full :focus:not(:focus-visible){outline:0}
+#sug button{white-space:normal}
+/* 手機按過之後 :hover 會留着，選中的仍要是紅色 */
+#quick [aria-pressed=true]:hover{background:var(--rf)}
+/* 路線條和地點卡在頂上的夜色裏，跟街景同一隻深色 */
+#trail,#cap{--pn:#29241f;--bg:#191512;--ink:#f6eddd;--mute:#c3b6a3;--line:#f3eadb3d;--pg:#f3eadb29;--red:#f2694a}
+/* 沒有 3D 時，路線條縮成一行，不把搜尋和名錄推走 */
+#scene.flat .foot{display:block;padding-block:8px 0}#scene.flat #trail:not([hidden]){display:flex;align-items:center;gap:12px;width:100%;padding:5px 6px 5px 14px}#scene.flat #trail>div:first-child{flex:1;overflow:hidden}#scene.flat #trail b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#scene.flat #trail :is(small,i,ol){display:none}@media(max-width:480px){#scene.flat #trail [data-skip]{display:none}}
+/* 香港版「1F、2F（地下及1樓）」在最窄的手機上放不下一行 */
+@media(max-width:335px){:root:lang(zh-HK) .f-map span span{white-space:normal}}

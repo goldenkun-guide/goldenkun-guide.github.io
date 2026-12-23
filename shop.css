@@ -73,3 +73,26 @@
 #room article{outline:0} .ttl h2{align-self:end}
 .act span{white-space:nowrap}@media(max-width:760px){.act :is(button,a){font-size:15px}}@media(max-width:400px){.act svg{display:none}#room .act .cl svg{display:block}}
 #room .kpn{margin-top:22px;font-size:14px}
+/* 資料核對日期、出處、年末年始 */
+#room .ck{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--dim);font-size:15px;line-height:1.5}#room .ck svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--ok);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#room .ck.old{align-items:flex-start;padding:10px 14px;background:var(--wb);color:var(--wt)}#room .ck.old svg{margin-top:3px;stroke:currentColor}
+#room .fr{display:block;margin-top:6px;color:var(--dim);font-size:14px;line-height:1.6;overflow-wrap:anywhere}#room .fr a{text-underline-offset:3px;text-decoration-thickness:1px}#room .fr em{margin:0 .5em 0 1em;font-style:normal}#room .fr i{display:block;font-style:normal;color:var(--wt)}#room .warn .fr{margin-top:4px;color:inherit;opacity:.85}
+#room .warn.ny{background:none;box-shadow:inset 0 0 0 1px var(--ln),inset 4px 0 0 var(--red);color:var(--rt)}#room .warn.ny b{display:block}#room .st .gone{color:var(--red)}#room .st .gone::after{background:var(--red)}
+#updAt.late{color:var(--red)}
+#room .loc .how{margin:0 0 16px;font-size:16px;line-height:1.75}
+/* 名錄也用 .cl 和 .ln 這兩個名：這裏不要它們的留白和高度 */
+.act .cl{margin:0}.ax .ln{min-height:0}
+/* 訊息放在底下三個動作之上 */
+#room>#toast{bottom:76px}
+#room{scroll-padding-block:76px 84px;overflow-anchor:none}
+.since b{flex:none}
+.now .rg{display:inline-flex;align-items:baseline;gap:12px}
+/* 酒牌：直排放在裏面的 span，舊瀏覽器不准按鈕本身直排；價錢橫寫在店名之下，四位數也看得清 */
+.rail button{display:block;writing-mode:horizontal-tb}.rail button>span{display:flex;gap:6px;width:100%;height:100%;align-items:center;writing-mode:vertical-rl;text-align:left}.rail i{flex:none;align-self:center;writing-mode:horizontal-tb;white-space:nowrap}
+@media(max-width:760px){.wall:has(.rail>:only-child) .dish h4 em{flex:1 0 100%;text-align:right}}
+#room .fr i+em{margin-left:0}.ties .do{display:flex;flex-wrap:wrap;gap:8px}.act :is(button,a){flex:1 1 auto}.act .cl{flex:0 0 54px}
+#room :is(p,li,span,dd){overflow-wrap:anywhere}
+@media(max-height:500px){.cover{height:190px;min-height:0}}
+/* 舊手機（iOS 16.1 或以前）不認得 color-mix：給一套實色 */
+@supports not (color:color-mix(in srgb,#000,#fff)){.tile,#room .nb .me .t{background:url(wall.webp?v=3953af7b) center/cover #1b1613}#room article{--bg:var(--bm);--up:var(--um);--ln:var(--nm);--dk:var(--um)}.cover{--bg:#14110f}.amb{background:url(night.webp?v=066827a6) 50% 30%/cover}.veil{background:linear-gradient(#0c0a0900 48%,#14110f94 72%,#14110f 97%),linear-gradient(#0c0a0980,#0c0a0900 22%)}.wall{--we2:#1a1008}.ax .ln{background:var(--um)}}
+/* 英文店名最長的一個字也要放得下一行 */
+@media(max-width:760px){#room h2{font-size:clamp(22px,min(calc(var(--fs)*.88),calc((100vw - 40px)/var(--l,1))),58px)}}
