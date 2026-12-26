@@ -50,7 +50,7 @@ function html(b) {
   <div class="in">
    <p class="lead">${esc(x.d)}</p>
    <ul class="st">${gone ? `<li class="no gone">${t(gone)}</li>` : ""}${gone || on === null ? "" : `<li class="${on ? "yes" : "no"}">${t(on ? "nowOpen" : todayH(b) ? "nowShut" : "offDay")}${todayH(b) ? `${on ? " " : ` · ${t("today")} `}${esc(todayH(b))}` : ""}</li>`}${cost(x) && !end ? `<li>${esc(cost(x))}</li>` : ""}<li>${esc(where(b))}</li>${b.g.slice(0, 4).map(g => `<li>${esc(gl(window.GGI.genres, g))}</li>`).join("")}${b.a.mem ? `<li>${t("mem")}</li>` : ""}</ul>
-   ${checked(b)}
+   <div class="shareRow">${checked(b)}<button type="button" data-share><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>${({hk:"分享店舖",zh:"分享店铺",ja:"お店を共有",ko:"가게 공유",en:"Share bar"})[c.lang]}</button></div>
    ${x.x ? `<p class="warn">${icon("hand")}<span>${esc(x.x)}${from(b, "x")}</span></p>` : ""}
    ${ny ? `<p class="warn ny">${icon("clk")}<span><b>${t("ny")}</b>${esc(x.ny)}${from(b, "ny")}</span></p>` : ""}
    ${end ? "" : `<section data-part="h"><h3>${t("hoursT")}</h3>${time(b, x, yr)}</section>`}

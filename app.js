@@ -207,10 +207,14 @@ const shut = () => $("room").open && $("room").close();
 // ---- 返回鍵 ----
 // 每開一樣東西（放大的街景、跳到平面圖、印章冊、店頁、簡介）就佔一格歷史，按返回只關最後開的一樣，用叉關掉就退回那一格，不會越積越多。
 // 那一格要在人按的當下加：返回之後才補的，Chrome 的返回鍵會跳過，整頁就走了。私人版只改網址，不碰歷史
-const here = () => location.pathname + location.search, isUp = k => k === "big" ? big() : k === "leap" ? !!leap : $(k).open; let pile = [], leap = null, going = 0, due = 0;
+// A fragment alone never reaches a link-preview crawler. Keep old hashes working.
+const rootPath = location.pathname.replace(/\/bar-\d+\.html$/, "/");
+const here = () => rootPath + location.search,
+barPath = id => rootPath.replace(/[^/]*$/, "") + id + ".html",
+ isUp = k => k === "big" ? big() : k === "leap" ? !!leap : $(k).open; let pile = [], leap = null, going = 0, due = 0;
 const ups = () => pile = [...pile.filter(isUp), ...["big", "leap", "book", "room", "about"].filter(k => isUp(k) && !pile.includes(k))];
 const layer = () => { clearTimeout(due); due = setTimeout(() => { try {
-  const h = here() + ($("room").open ? "#" + cur : ""), same = here() + location.hash === h; if (window.claude) return same || history.replaceState(null, "", $("room").open ? "#" + cur : h); if (Date.now() - going < 1500) return;
+  const h = $("room").open ? (window.claude ? here() : barPath(cur) + location.search) + "#" + cur : here(), same = location.pathname + location.search + location.hash === h; if (window.claude) return same || history.replaceState(null, "", $("room").open ? "#" + cur : h); if (Date.now() - going < 1500) return;
   const n = ups().length; let u = history.state?.up | 0; if (n < u) { going = Date.now(); return history.go(n - u); } if (n === u) return same || history.replaceState(history.state, "", h);
   if (!u && by[location.hash.slice(1)]) history.replaceState(null, "", here()); while (u < n) history.pushState({ up: ++u }, "", u < n ? here() : h);
 } catch (e) { bad(e); } }); }; // Safari 短時間內次數有限，記不到也照樣打開
@@ -218,7 +222,8 @@ const undo = { big: () => $("bigB").click(), leap: () => { const m = leap; leap 
 addEventListener("popstate", e => {
   const s = e.state?.up | 0, id = location.hash.slice(1); if (!s && by[id]) return id === cur || enter(id); if (window.claude) return; // 頭一句：網址改成某一間店
   const own = Date.now() - going < 1500; going = 0; for (let n = 5; !own && n-- && ups().length > s;) { const k = pile[pile.length - 1]; undo[k] ? undo[k]() : $(k).close(); }
-  if (!by[id] || $("room").open) layer(); // 按「前進」而那一層已經沒有了，就退回來；前進到某一間店，由 hashchange 打開
+  if (by[id] && (!$("room").open || cur !== id)) return enter(id);
+  layer();
 });
 addEventListener("hashchange", () => { const id = location.hash.slice(1); if (by[id]) { if (id !== cur) enter(id); } else if (!id && window.claude) shut(); });
 
@@ -316,6 +321,19 @@ const shop = GGShop({ t, esc, nm, X, mine, signs: new Proxy({}, { get: (_, k) =>
 let lastX = [0, 0, 0]; addEventListener("click", e => { const [at, x, y] = lastX; if (e.detail && e.timeStamp - at < 500 && Math.hypot(e.clientX - x, e.clientY - y) < 24) { e.preventDefault(); return e.stopPropagation(); } if (e.target.closest?.("[data-x],[data-bookx],[data-aboutx]")) lastX = [e.timeStamp, e.clientX, e.clientY]; }, true);
 document.addEventListener("click", e => {
   const b = e.target.closest("button,dialog"); if (!b) return; const d = b.dataset; if (b.id === "room") { if (e.target === b && e.clientX < b.getBoundingClientRect().left) shut(); return; }
+  if ("share" in d && by[cur]) {
+    const url = "https://goldenkun-guide.github.io/" + cur + ".html", title = by[cur].n;
+    const [done, manual] = {hk:["已複製店舖連結","複製店舖連結"],zh:["已复制店铺链接","复制店铺链接"],ja:["お店のリンクをコピーしました","お店のリンクをコピー"],ko:["가게 링크를 복사했어요","가게 링크 복사"],en:["Bar link copied","Copy bar link"]}[lang];
+    (async () => {
+      if (navigator.share) {
+        try { await navigator.share({title, url}); return; }
+        catch (err) { if (err.name === "AbortError") return; }
+      }
+      try { await navigator.clipboard.writeText(url); toast(done); }
+      catch { window.prompt(manual, url); }
+    })();
+    return;
+  }
   if (d.id) enter(d.id); else if (d.to) enter(d.to); else if ("x" in d) shut(); else if (d.s) street(d.s); else if (b.id === "three") st.three && st.set?.k === "tonight" ? step3() : pick3(); else if (d.m) { const a = X(by[cur]).m[+d.m]; for (const e of $("room").querySelectorAll("[data-m]")) e.setAttribute("aria-selected", e === b); $("dish").innerHTML = dish(a); snug($("dish")); } else if ("go3" in d) { const id = cur; shut(); bookUp(false); look(); Street.focus(id); }
   else if (d.g || d.f) { const s = d.g ? st.g : st.f, k = d.g || d.f; if (st.three) st.set = null; st.three = null; s.has(k) ? s.delete(k) : s.add(k); if (d.g && innerWidth <= 760) st.open = false; draw(); if (d.g && innerWidth <= 760 && s.has(k)) { $("quick").scrollLeft = 0; document.querySelector("main").scrollIntoView(); } (document.querySelector(d.g ? st.open ? `#chips [data-g="${k}"]` : `#quick [data-g="${k}"]` : `#quick [data-f="${k}"]`) || $("kinds")).focus({ preventScroll: true }); }
   else if ("clear" in d) { wipe(); draw(); if (!e.detail) $("saved").focus({ preventScroll: true }); } else if ("three" in d) step3();
@@ -379,7 +397,15 @@ async function town() {
   if (cur) { Street.shift(innerWidth > 1000 ? 310 : 0); Street.focus(cur); refresh(); } else if (st.s !== "all") Street.go(st.s); else home();
 }
 // 字體遲到，上面的卡高矮會變，Safari 不會自己補回：頭六秒內那張卡留在原位，讀者一捲就不再理
-const hold = m => { toMark(m); if (!window.ResizeObserver) return; let Y = scrollY; const o = new ResizeObserver(() => { if (scrollY !== Y) return o.disconnect(); toMark(m); Y = scrollY; }); o.observe(document.body); setTimeout(() => o.disconnect(), 6e3); };
+const hold = m => { toMark(m); if (!window.ResizeObserver) return; let Y = scrollY, frame = 0;
+  const o = new ResizeObserver(() => {
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (scrollY !== Y) return o.disconnect();
+      toMark(m); Y = scrollY;
+    });
+  });
+  o.observe(document.body); setTimeout(() => { o.disconnect(); cancelAnimationFrame(frame); }, 6e3); };
 const start = async keep => {
   // 名錄只等店鋪資料和文字；招牌顏色、平面圖、印章、消息遲到或失敗，都不擋住名錄
   if (!window.claude) history.scrollRestoration = "manual"; words(lang); const l0 = lang, SJ = js("signs.json").catch(e => { bad(e); return {}; }); let a, x;

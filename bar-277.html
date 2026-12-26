@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+// 要排在樣式檔之前：東京是日是夜（只取那一張底圖）；樣式檔在途中失落，再取三次
+{ const h = (new Date().getUTCHours() + 9) % 24; if (h > 5 && h < 17) document.documentElement.className = "day"; addEventListener("error", e => { const l = e.target, n = +l.dataset?.n || 0; if (l.rel === "stylesheet" && n < 3 && !/^http/.test(l.getAttribute("href"))) { const c = l.cloneNode(); c.dataset.n = n + 1; setTimeout(() => l.replaceWith(c), 600 * 3 ** n); } }, true); }
+</script>
+<title>水の木</title>
+<meta name="description" content="Mizu no Ki · 新宿ゴールデン街 · G1通り · 1F">
+<link rel="canonical" href="https://goldenkun-guide.github.io/bar-277.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="新宿ゴールデン街">
+<meta property="og:url" content="https://goldenkun-guide.github.io/bar-277.html">
+<meta property="og:title" content="水の木">
+<meta property="og:description" content="Mizu no Ki · 新宿ゴールデン街 · G1通り · 1F">
+<meta property="og:image" content="https://goldenkun-guide.github.io/bar-277.jpg?v=98bed4bb45">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="水の木">
+<meta name="twitter:title" content="水の木"><meta name="twitter:description" content="Mizu no Ki · 新宿ゴールデン街 · G1通り · 1F">
+<meta name="twitter:image" content="https://goldenkun-guide.github.io/bar-277.jpg?v=98bed4bb45">
+<script>if (!location.hash) history.replaceState(history.state,"","#bar-277");</script>
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#191512">
+<link rel="icon" href="icon.svg?v=74bbe4ab" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png?v=c7439884">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="kai.css?v=cf11d879"><link rel="stylesheet" href="style.css?v=2a35c859">
+<link rel="stylesheet" href="shop.css?v=765356fa">
+<link rel="preload" href="bars.json?v=8bcedc2e" as="fetch" crossorigin>
+</head>
+<body>
+<noscript><p style="margin:0;padding:24px;background:#fbf8f1;color:#1d1a18">この案内は JavaScript を使います。ブラウザーの設定で有効にしてください。<br>This guide needs JavaScript. Please turn it on in your browser settings.<br>请在浏览器设置中开启 JavaScript。<br>請在瀏覽器設定中開啟 JavaScript。<br>브라우저 설정에서 JavaScript를 켜 주세요.</p></noscript>
+<header id="top"><button class="kun" data-about><img src="icon.svg?v=74bbe4ab" alt=""><span><b data-t="kunT">黄金君 Golden-kun</b><small data-t="kunS">Shinjuku Golden Gai</small></span></button><div class="hr"><button id="bookB" hidden></button><button id="abB" data-about></button><select id="lang" aria-label="Language"></select></div></header>
+<section id="scene">
+ <h1 class="sr" data-t="titleN"></h1>
+ <div id="pic">
+  <canvas id="view" tabindex="-1"></canvas>
+  <div id="load" role="status"></div>
+  <button id="bigB" aria-expanded="false"></button>
+ </div>
+ <div class="foot">
+  <div id="trail" hidden></div>
+  <div class="near" id="near"></div>
+  <div id="mini" hidden></div>
+  <div class="walk"><button id="lft"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg></button><button id="bck" aria-label="back"><svg viewBox="0 0 24 24"><path d="M12 19V6m-6 7 6 6 6-6"/></svg></button><button id="fwd" aria-label="forward"><svg viewBox="0 0 24 24"><path d="M12 5v14m-6-8 6-6 6 6"/></svg></button><button id="rgt"><svg viewBox="0 0 24 24"><path d="m15 6 5 5-5 5M20 11H10a6 6 0 0 0-6 6v1"/></svg></button></div>
+  <div class="time"><button id="nowB"></button><output id="clockT" aria-live="off"></output><input type="range" id="clock" min="0" max="1439" step="5"></div>
+  <div id="spots"></div>
+  <div id="cap" hidden></div>
+ </div>
+</section>
+<main>
+ <div class="tool" role="search"><div class="bx1"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input type="search" id="q" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="sug"></label><button id="kinds" aria-expanded="false" aria-controls="chips"></button><ul id="sug" hidden></ul></div></div>
+ <div id="quick"></div>
+ <div id="chips" hidden></div>
+ <nav id="streets"></nav>
+ <div class="cl"><div class="cr"><button id="saved"></button><button id="three"></button></div><p id="count" aria-live="polite"></p></div>
+ <a class="skip" href="#plan" data-map data-t="map"></a>
+ <div id="list"><p class="none" id="wait">読み込み中… Loading… 載入中… 加载中… 불러오는 중…</p></div>
+</main>
+<section class="map" id="plan" tabindex="-1" hidden><h2 data-t="plan"></h2><div class="scroll"><div id="map"></div></div><p id="mapN" data-t="planP"></p></section>
+<section class="rx" hidden><p><span data-t="rIntro"></span> <span id="locN"></span></p><button id="bookL"></button></section>
+<footer>
+ <section id="newsS" hidden><h2 data-t="news"></h2><ul id="news"></ul></section>
+ <section><h2 data-t="rules"></h2><ol id="rules"></ol></section>
+ <section><h2 data-t="src"></h2><p id="srcNote"></p><p id="srcs"></p><p id="updAt"></p></section>
+ <p class="ask"><span data-t="mine"></span> <a href="https://www.instagram.com/goldenkun.guide" target="_blank" rel="noopener">@goldenkun.guide</a></p>
+</footer>
+<dialog id="room" aria-labelledby="roomN roomK"></dialog>
+<dialog id="book" aria-labelledby="bookN"><button class="bx" data-bookx></button><section id="rally"></section></dialog>
+<button id="fly" hidden></button>
+<dialog id="about" aria-labelledby="abN"><button class="bx" data-aboutx></button><div id="abD"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+// 等太久，或有程式檔載不到：名錄的位置給一個重新載入的連結
+{ const more = () => { const w = document.getElementById("wait"); if (w && !w.querySelector("a")) w.insertAdjacentHTML("beforeend", ' <a href="" onclick="location.reload();return false">もう一度 / Reload / 重新載入 / 重新加载 / 다시 시도</a>'); }; addEventListener("error", e => { if (e.target?.tagName === "SCRIPT") more(); }, true); setTimeout(more, 15000); }
+</script>
+<script>window.GV={"bars.json":"8bcedc2e","news.json":"4f9064a5","rally.json":"8b342b59","city.json":"5e97f0de","signs.json":"6d16099f","text.zh.json":"caf13d74","text.hk.json":"6ae559e2","text.en.json":"a1710b92","text.ja.json":"a93c9737","text.ko.json":"ac7f3314","pk_d0.json":"d6dc02ad","pk_d1.json":"b4e5c5a1","pk_d2.json":"bf2b9347","pk_d3.json":"15464dc3","pk_d4.json":"811a6f6a","pk_d5.json":"2f9e1fa8","pk_d6.json":"26454375","pk_d7.json":"89171d44","pk_d8.json":"3b4f98bf","pk_m0.json":"a7f3ca73","pk_m1.json":"ef3af0d0","pk_m2.json":"1aa9169d","pk_m3.json":"e897810f","pk_m4.json":"6a438f42","c_city.json":"3f0d3334","c_east.json":"f395a843","c_g1.json":"9cfa1ee6","c_g2.json":"8ffc8e96","c_gate.json":"98478f46","c_h1.json":"6e956a32","c_h3.json":"70b11607","c_h5.json":"8c9303f0","c_h8.json":"490f3655","c_jinja.json":"e2a185c8","c_ma.json":"e67109a7","c_west.json":"257ddd9d","c_yu.json":"a22ab52a","l_city_lamp.webp":"00d3fb7a","l_city_probe.webp":"991d62f5","l_city_sky.webp":"a0ebfc49","l_city_sun.webp":"ce3f1d58","l_east_lamp.webp":"c424f494","l_east_probe.webp":"ff6a4b5e","l_east_sky.webp":"480653d9","l_east_sun.webp":"5b4813ba","l_g1_lamp.webp":"4948ce61","l_g1_probe.webp":"04c153af","l_g1_sky.webp":"0a4278a8","l_g1_sun.webp":"0fc5e018","l_g2_lamp.webp":"ae83d3b1","l_g2_probe.webp":"59f04224","l_g2_sky.webp":"7837f0e9","l_g2_sun.webp":"492df48c","l_gate_lamp.webp":"b51d7034","l_gate_probe.webp":"a1fa04d4","l_gate_sky.webp":"55115198","l_gate_sun.webp":"c28f9059","l_h1_lamp.webp":"d2a5b34a","l_h1_probe.webp":"fc55b3d0","l_h1_sky.webp":"327780c4","l_h1_sun.webp":"61be2c9a","l_h3_lamp.webp":"11c7020c","l_h3_probe.webp":"1f1a942a","l_h3_sky.webp":"2788a0cf","l_h3_sun.webp":"63451065","l_h5_lamp.webp":"484faed4","l_h5_probe.webp":"7a8fd1b2","l_h5_sky.webp":"6d1a6ca4","l_h5_sun.webp":"1a6a37c8","l_h8_lamp.webp":"93c679cc","l_h8_probe.webp":"289f0bcd","l_h8_sky.webp":"a6e63546","l_h8_sun.webp":"d6687bf0","l_jinja_lamp.webp":"e9e1fe61","l_jinja_probe.webp":"a30d480c","l_jinja_sky.webp":"be7127ca","l_jinja_sun.webp":"9182ae95","l_ma_lamp.webp":"0e6f719f","l_ma_probe.webp":"7834f7b4","l_ma_sky.webp":"3e6867dc","l_ma_sun.webp":"46a5e187","l_west_lamp.webp":"a9bcbc40","l_west_probe.webp":"d3d7c5af","l_west_sky.webp":"b2523d09","l_west_sun.webp":"d3efac3f","l_yu_lamp.webp":"92bdfe80","l_yu_probe.webp":"651ba3b7","l_yu_sky.webp":"f7526a58","l_yu_sun.webp":"12fd1ffd","signs.g1.json":"64c61f8c","signs.g2.json":"6120ba33","signs.h1.json":"fdda3af7","signs.h3.json":"07139be2","signs.h5.json":"f357faf7","signs.h8.json":"00f56c9a","signs.ma.json":"e8170a4f","signs.mb.json":"957431bb","night.webp":"066827a6","paper.webp":"bd7d24c4","wall.webp":"3953af7b","wood.webp":"634bb7c7","icon.svg":"74bbe4ab","fx_gate.webp":"7025385b","fx_lit.webp":"bbcb5c58","fx_plates.webp":"d5206ac8","fx_road.webp":"f39b0bb7","fx_road2.webp":"1e34602a","g2_a.webp":"494ac47f","g2_b.webp":"e8d9f450","g2_c.webp":"e02d81f9","g2_d.webp":"0ecf01a6","g2_e.webp":"586f73ef","g2_f.webp":"54b09cd9","gate_a.webp":"86c22ef0","gate_arch.webp":"ee574286","gate_b.webp":"cdb850fc","gate_c.webp":"a7ea5a02","h5_b.webp":"5c4a0a7b","jinja_26.webp":"d2daa1d7","places.webp":"fe2e57e0"}</script>
+<script src="i18n.js?v=02434214"></script>
+<script src="i18n.hk.js?v=ea605889"></script>
+<script src="about.js?v=4f82dc45"></script>
+<script type="later" src="three.min.js?v=9274bbce"></script>
+<script type="later" src="street.js?v=645dd7d6"></script>
+<script src="find.js?v=53b56396"></script>
+<script src="rally.js?v=4dd88150"></script>
+<script src="shop.js?v=0168a83a"></script>
+<script src="app.js?v=9dedca96"></script>
+</body>
+</html>
