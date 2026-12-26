@@ -12,7 +12,7 @@
 .cover{--bg:color-mix(in srgb,hsl(var(--h) 32% 7.5%) 26%,#14110f);--k:var(--k1);color:#f5ebd9;background:var(--bg);position:relative;height:min(460px,52svh);min-height:330px;overflow:hidden;isolation:isolate}
 .amb,.amb img,.cover canvas,.veil{position:absolute;inset:0;width:100%;height:100%}
 .amb{background:radial-gradient(80% 60% at 62% 34%,color-mix(in srgb,var(--g) 46%,#0000),#0000 72%),url(night.webp?v=066827a6) 50% 30%/cover}
-.cover canvas{object-fit:cover;object-position:50% 40%;filter:brightness(.92) contrast(1.1) saturate(1.08);opacity:0} .cover canvas.on{opacity:1;animation:lamp 1.15s linear}
+.cover canvas{object-fit:cover;object-position:50% 40%;filter:brightness(.92) contrast(1.1) saturate(1.08);opacity:0} .cover canvas.on{opacity:1;animation:lamp 1.15s linear}.cover canvas.preview{opacity:1;animation:none}
 /* 招牌通电那一下 */
 @keyframes lamp{0%{opacity:0} 9%{opacity:.75} 14%{opacity:.2} 26%{opacity:.25} 32%{opacity:.95} 39%{opacity:.5} 54%,to{opacity:1}}
 .veil{background:linear-gradient(#0c0a0900 48%,color-mix(in srgb,var(--bg) 58%,#0000) 72%,var(--bg) 97%),linear-gradient(#0c0a0980,#0c0a0900 22%)}
