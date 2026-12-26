@@ -7,12 +7,12 @@ const all = () => c.bars, ok = id => !!mine(id).been, got = () => all().filter(b
 // 过了零点还算前一晚
 const night = () => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit" }).formatToParts(new Date(Date.now() - 6 * 36e5)).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}`; };
 
-// ---- 任务：每条返回 [已做, 要做, 还能去的店] ----
+// ---- 任务：每条返回 [已做, 要做, 还能去的店] ----  老铺：有开业年份的看年份（约四十年），没有的才看类型
 const yr = b => +(/^\d{4}/.exec(b.op || "") || [0])[0], off = b => gone(b.id) || !!b.a?.mem, left = f => all().filter(b => !ok(b.id) && !off(b) && f(b)).map(b => b.id), any = (n, f) => [Math.min(n, got().filter(f).length), n, left(f)], gs = (...g) => b => b.g.some(x => g.includes(x)), menu = b => X(b).m || [];
 const col = b => Math.floor(b.col), house = b => b.s + b.side + col(b), hs = r => r.flatMap(o => o.r);
 const TASK = {
   street: () => { const S = [...new Set(all().map(b => b.s))], h = new Set(got().map(b => b.s)); return [h.size, S.length, left(b => !h.has(b.s))]; },
-  up: () => any(5, b => /^[234]F/.test(b.f)), base: () => any(3, b => b.f === "B1"), old: () => any(5, b => b.g.includes("old")), fresh: () => any(3, b => yr(b) >= 2024 || has("fresh", b)),
+  up: () => any(5, b => /^[234]F/.test(b.f)), base: () => any(3, b => b.f === "B1"), old: () => any(5, b => yr(b) ? yr(b) <= 1988 : b.g.includes("old")), fresh: () => any(3, b => yr(b) >= 2024 || has("fresh", b)),
   eat: () => any(3, b => menu(b).some(m => m[0] === "f") && !has("nofood", b)), tune: () => any(5, gs("rock", "music")), page: () => any(3, gs("book", "film")),
   ask: () => { const n = b => (mine(b.id).note || "").trim(), q = b => !menu(b).length; return [Math.min(3, got().filter(b => q(b) && n(b)).length), 3, [...got().filter(b => q(b) && !n(b)).map(b => b.id), ...left(q)]]; },
   row: () => { let best = 0; const add = []; for (const k of new Set(all().map(b => b.s + b.side))) { const l = all().filter(b => b.s + b.side === k), cs = [...new Set(l.map(col))].sort((a, b) => a - b), on = cs.map(x => l.some(b => col(b) === x && ok(b.id))); let n = 0; on.forEach((v, i) => { n = v ? n + 1 : 0; best = Math.max(best, n); if (!v && (on[i - 1] || on[i + 1])) add.push(...l.filter(b => col(b) === cs[i] && !off(b)).map(b => b.id)); }); } return [Math.min(4, best), 4, add]; },
@@ -71,7 +71,7 @@ const state = () => { const n = got().length; return [...goals().filter(s => s.n
 function check() { if (!D) return; const had = new Set(me().won || []), now = state(), fresh = now.filter(x => !had.has(x)); if (!fresh.length) return; save("rally", { won: [...new Set([...had, ...fresh])] }); if (!quiet) cheer(fresh); }
 function cheer(l) { const s = l.filter(x => x[0] === "s").pop(), g = s && goals().find(a => "s" + a.n === s), it = l.filter(x => x[0] !== "s").map(x => kv(x[0] === "t" ? D.tasks[x.slice(2)].n : find(x).n)); c.toast([g && `${t("rGot", { n: g.n })} · ${kv(g.t)}`, it.length && `${t("rFin")} · ${it.slice(0, 2).join(" / ")}${it.length > 2 ? " …" : ""}`].filter(Boolean).join("　"), t("rSee"), () => { c.shut(); c.book(true); }); }
 // 撤掉的章，日期只記到關掉頁面為止：手快撤錯可以找回，下次真的再去就用新的日期
-const old = {}; function punch(i, on = true) { if (!i) return; quiet = false; const m = mine(i); save(i, on ? { been: true, at: m.at || old[i] || night(), was: null } : { been: false, at: null, was: null }); old[i] = on ? "" : m.at; if (on) check(); draw(); bar(); if (!on) c.toast(t("rOff"), t("undo"), () => { punch(i); if (c.cur === i) c.again(); }); }
+const old = {}; function punch(i, on = true) { if (!i) return; quiet = false; const m = mine(i); save(i, on ? { been: true, at: m.at || old[i] || night(), was: null } : { been: false, at: null, was: null }); old[i] = on ? "" : m.at; if (on) check(); draw(); bar(); if (!on) c.toast(t("rOff"), t("undo"), () => { punch(i); if (c.cur === i) { c.again(); focusIn("[data-undo]"); } }); }
 
 // ---- 周边：区役所通入口、石板路、テルマー湯、停车场、便利店、神社 ----
 let spotK = null; const xid = i => "x-" + i, xs = () => D.places.flatMap(p => p.x || []), nx = () => xs().filter(x => ok(xid(x.id))).length;
@@ -85,18 +85,20 @@ const place = k => { spotK = k === spotK ? null : k; cap(); if (spotK) { const f
 // ---- 跟着路线走 ----
 function bar() {
   const e = $("trail"); if (!e) return; const r = trail && find(trail); e.hidden = !r; if (!r) { c.path(null); return; } const l = order(ids(r)), n = nDone(r), open = l.filter(i => !ok(i)), nx = step >= 0 ? l[step] : open.find(i => !skipped.has(i)) || open[0];
-  keep(e, () => e.innerHTML = `<div><small>${esc(kv(r.n))} ${step >= 0 ? step + 1 : n}/${l.length}</small><b>${nx ? `${t("rNx")} <span lang="ja">${esc(by[nx].n)}</span>` : t("rFin")}</b><i>${nx ? esc(where(by[nx])) : ""}</i></div><ol>${l.map((i, k) => `<li class="${i === nx ? "now" : (step >= 0 ? k < step : ok(i)) ? "on" : ""}"></li>`).join("")}</ol><div class="tb">${nx ? `${c.scene ? `<button data-walk="${nx}">${t("rWalk")}</button>` : ""}<button data-id="${nx}">${t("rOpen")}</button>${step >= 0 || open.length > 1 ? `<button data-skip="${nx}">${t(step >= 0 ? "rNextB" : "rSkip")}</button>` : ""}` : ""}<button class="cx" data-end aria-label="${t("rEnd")}"></button></div>`); c.path(l, nx);
+  keep(e, () => e.innerHTML = `<div><small>${esc(kv(r.n))} ${step >= 0 ? step + 1 : n}/${l.length}</small><b>${nx ? `${t("rNx")} <span lang="ja">${esc(by[nx].n)}</span>` : t("rFin")}</b><i>${nx ? esc(where(by[nx])) : ""}</i></div><ol>${l.map((i, k) => `<li class="${i === nx ? "now" : (step >= 0 ? k < step : ok(i)) ? "on" : ""}"></li>`).join("")}</ol><div class="tb">${nx ? `${c.scene ? `<button data-walk="${nx}">${t("rWalk")}</button>` : ""}<button data-id="${nx}">${t("rOpen")}</button>${step >= 0 || open.length > 1 ? `<button data-skip="${nx}"${step >= 0 ? " data-re" : ""}>${t(step >= 0 ? "rNextB" : "rSkip")}</button>` : ""}` : ""}<button class="cx" data-end aria-label="${t("rEnd")}"></button></div>`); c.path(l, nx);
 }
 function follow(k) { trail = k; skipped = new Set(); step = -1; try { localStorage.setItem("gg-trail", k || ""); } catch {} if (!k) return bar(); spotK = null; cap(); const r = find(k), l = order(ids(r)); if (nDone(r) === l.length) step = 0; bar(); c.walk(step >= 0 ? l[0] : l.find(i => !ok(i)) || l[0]); $("trail").querySelector("button")?.focus({ preventScroll: true }); }
 function skip(i) { const l = order(ids(find(trail))); if (step >= 0) { step++; if (step >= l.length) { follow(null); return c.toast(t("rEndT")); } } else { skipped.add(i); if (l.filter(x => !ok(x)).every(x => skipped.has(x))) skipped = new Set([i]); } bar(); const n = step >= 0 ? l[step] : l.find(x => !ok(x) && !skipped.has(x)); if (n && c.scene) c.walk(n); }
 const title = k => k === "tonight" ? t("rTonight") : D ? kv(k[0] === "t" ? D.tasks[k.slice(2)].n : D.types.find(r => r.id === k.slice(2)).n) : "", filter = k => ({ k, l: k[0] === "t" ? TASK[k.slice(2)]()[2] : all().filter(b => b.g.includes(k.slice(2))).map(b => b.id) });
 
-let tap = -1e4; document.addEventListener("click", e => {
+// 蓋章、撤掉的掣會互換位置：0.7 秒內在同一間店再按一下，當作手快連按，不算（用事件的時間，手機忙的時候也準）
+let tap = -1e4, tapK = ""; const twice = (k, e) => { const r = k === tapK && e.timeStamp - tap < 700; if (!r) { tapK = k; tap = e.timeStamp; } return r; };
+document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || !D) return; const d = b.dataset;
-  if (d.p) return place(d.p); if ("capx" in d) { spotK = null; return cap(); } if (d.extra) { const i = xid(d.extra), on = !ok(i); save(i, on ? { been: true, at: night() } : { been: false, at: null }); cap(); draw(); return; }
+  if (d.p) return place(d.p); if ("capx" in d) { spotK = null; return cap(); } if (d.extra) { if (twice(d.extra, e)) return; const i = xid(d.extra), on = !ok(i); save(i, on ? { been: true, at: night() } : { been: false, at: null }); cap(); draw(); return; }
   if (d.rt) { tab = d.rt; more = false; draw(); } else if (d.book) { book = d.book; draw(); } else if ("more" in d) { more = true; draw(); $("rally").querySelectorAll(".route")[6]?.querySelector("button")?.focus({ preventScroll: true }); } else if (d.skip) skip(d.skip);
   else if (d.set) c.only(filter(d.set)); else if (d.trail) follow(d.trail); else if ("end" in d) follow(null); else if (d.walk) c.walk(d.walk);
-  else if ("punch" in d) { tap = e.timeStamp; punch(c.cur); c.again(true); focusIn("[data-undo]"); } else if ("undo" in d) { if (e.timeStamp - tap < 700) return; punch(c.cur, false); c.again(); focusIn("[data-punch]"); } // 連按兩下時，第二下剛好落在「撤掉」上，不算
+  else if ("punch" in d || "undo" in d) { if (twice(c.cur, e)) return; const on = "punch" in d; punch(c.cur, on); c.again(on); focusIn(on ? "[data-undo]" : "[data-punch]"); }
 });
 const focusIn = q => $("room").querySelector(q)?.focus({ preventScroll: true });
 // 日期清空了或填了將來的日子：離開那一格時變回已存的
