@@ -172,8 +172,57 @@ function size(o) {
   if (!o && off && w > off * 3) cam.setViewOffset(w, h, off, 0, w, h); else cam.clearViewOffset(); cam.aspect = w / h; cam.fov = o?.fov || O.fov || (w < h ? 72 : 54); cam.updateProjectionMatrix(); post.fin.uniforms.asp.value = w / h; dirty = true;
 }
 const HAL = Array.from({ length: 32 }, (_, i) => [2, 3].map(b => { let f = 1, r = 0, k = i + 1; while (k) { f /= b; r += f * (k % b); k = Math.floor(k / b); } return r - .5; })); let still = 0, frame = 0; const PV = () => new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+// Keep the full geometry for sunlight. For the phone camera, skip groups
+// of triangles only when their decoded bounds are outside the view.
+const batches = new WeakMap();
+function screenBatches(m) {
+  const g = m.geometry, src = g.index, a = src.array, xyz = g.attributes.ps.array;
+  const {mn, ex} = m.material.uniforms, step = 48 * 3, boxes = [];
+  for (let i = 0; i < a.length; i += step) {
+    const box = new T.Box3(), end = Math.min(i + step, a.length), v = new T.Vector3();
+    for (let j = i; j < end; j++) {
+      const k = a[j] * 4;
+      v.set(xyz[k], xyz[k + 1], xyz[k + 2]).multiplyScalar(ex.value / 65535).add(mn.value);
+      box.expandByPoint(v.set(v.x, v.z, -v.y));
+    }
+    boxes.push(box.expandByScalar(.12));
+  }
+  const out = new T.BufferAttribute(new a.constructor(a.length), 1);
+  out.setUsage(T.DynamicDrawUsage);
+  const info = {src, out, step, boxes, start: 0, count: 0};
+  batches.set(g, info);
+  return info;
+}
+function restoreIndices() {
+  for (const c of Object.values(chunks)) if (c.on) for (const m of c.parts) {
+    const g = m.geometry, b = batches.get(g);
+    if (b && g.index === b.out) { g.setIndex(b.src); g.setDrawRange(b.start, b.count); }
+  }
+}
+function clipIndices() {
+  cam.updateMatrixWorld();
+  const projection = cam.projectionMatrix.clone();
+  // Guard band for subpixel jitter and camera movement between updates.
+  projection.elements[0] *= .96; projection.elements[5] *= .96;
+  const fr = new T.Frustum().setFromProjectionMatrix(projection.multiply(cam.matrixWorldInverse));
+  for (const c of Object.values(chunks)) if (c.on && c.group.visible) for (const m of c.parts) {
+    const g = m.geometry, {start, count} = g.drawRange;
+    if (!count || g.index.count < 384) continue;
+    const b = batches.get(g) || screenBatches(m), a = b.src.array, end = Math.min(a.length, start + count);
+    let n = 0;
+    for (let j = Math.floor(start / b.step); j * b.step < end; j++) {
+      if (!fr.intersectsBox(b.boxes[j])) continue;
+      const l = Math.max(start, j * b.step), r = Math.min(end, (j + 1) * b.step);
+      b.out.array.set(a.subarray(l, r), n); n += r - l;
+    }
+    if (n >= end - start) continue;
+    b.start = start; b.count = count;
+    b.out.updateRange.offset = 0; b.out.updateRange.count = Math.max(1, n);
+    b.out.needsUpdate = true; g.setIndex(b.out); g.setDrawRange(0, n);
+  }
+}
 function draw(t) {
-  if (Math.hypot(q.x - shAt[0], q.y - shAt[1]) > 11) shadowDirty = true; shadows(); see(); U.time.value = 7; U.fr.value = frame % 61; const W = post.main.width, H = post.main.height, vp = PV(), same = post.pv && vp.elements.every((v, i) => Math.abs(v - post.pv.elements[i]) < 1e-7) && !post.fresh; still = same ? still + 1 : 0; frame++;
+  if (Math.hypot(q.x - shAt[0], q.y - shAt[1]) > 11) shadowDirty = true; if (mob) restoreIndices(); shadows(); see(); if (mob) clipIndices(); U.time.value = 7; U.fr.value = frame % 61; const W = post.main.width, H = post.main.height, vp = PV(), same = post.pv && vp.elements.every((v, i) => Math.abs(v - post.pv.elements[i]) < 1e-7) && !post.fresh; still = same ? still + 1 : 0; frame++;
   const [jx, jy] = HAL[(same ? still : frame) % 32], P = cam.projectionMatrix, e8 = P.elements[8], e9 = P.elements[9]; P.elements[8] += jx * 2 / W; P.elements[9] += jy * 2 / H; R.setRenderTarget(post.main); R.clear(); R.render(S, cam); P.elements[8] = e8; P.elements[9] = e9;
   { const u = post.taa.uniforms, [a, b] = post.tx; u.t.value = post.main.texture; u.dp.value = post.main.depthTexture; u.h.value = a.texture; u.iv.value.copy(vp).invert(); u.vp.value.copy(vp); u.wet.value = O.dry ? 0 : .03 + .11 * E.night * E.night; if (post.pv) u.pv.value.copy(post.pv); u.px.value.set(1 / W, 1 / H); u.eye.value.copy(cam.position); u.n.value = still; u.still.value = same ? 1 : 0; u.rs.value = post.fresh || !post.pv ? 1 : 0; if (u.rs.value) post.wm = 0; else if (!same) post.wm = Math.min(8, (post.wm || 0) + 1); u.wm.value = post.wm || 0; pass(post.taa, b); post.tx = [b, a]; post.pv = vp; post.fresh = false; }
   let s = post.tx[0]; post.a ||= [rt(1, 1), rt(1, 1)]; post.a.reverse(); post.ae.uniforms.t.value = post.tx[0].texture; post.ae.uniforms.b.value = post.a[1].texture; post.ae.uniforms.k.value = aeNow || calm ? 1 : .07; aeNow = false; pass(post.ae, post.a[0]); post.fin.uniforms.ae.value = post.a[0].texture; post.d.forEach((d, i) => { post.down.uniforms.t.value = s.texture; post.down.uniforms.s.value.set(.5 / d.width, .5 / d.height); post.down.uniforms.first.value = i ? 0 : 1; pass(post.down, d); s = d; });
@@ -246,7 +295,7 @@ return {
   sway(on) { swayOn = on; if (on) { swT = 0; swSlow = 0; } },
   full() { if (!lite) return; lite = false; if (C && ready && cur) load(cur); },
   async go(k, x) { const s = C.spots[k] || C.spots.gate; await this.at(...s, true); },
-  async at(x, y, a, t = 0, jump = true) { route = null; const far = Math.hypot(x - q.x, y - q.y) > 9; if (jump && far && ready) { fadeHold = true; fade = 1; dirty = true; } q.x = x; q.y = y; q.a = a; q.t = t; if (far || !ready) Object.assign(p, q); near(true); const k = spotOf(x, y); const own = C.own[k] || k, me = this.turnN = (this.turnN || 0) + 1; try { await chunk(own).p; } catch { if (!ready) { delete chunks[own]; setTimeout(() => me === this.turnN && this.at(x, y, a, t, jump), 4000); return; } } /* 第一段街未載到：留着照片，四秒後再試（介面修正 R18） */ const tx = chunks[own]?.tex; if (fadeHold && tx) await Promise.race([tx, new Promise(r => setTimeout(r, 1500))]); ready = true; fadeHold = false; dirty = true; shadowDirty = true; aeNow = true; const all = load(k).then(() => Promise.all(Object.values(chunks).map(c => c.tex))).then(() => { aeNow = true; dirty = true; }); O.onReady?.(all); },
+  async at(x, y, a, t = 0, jump = true) { route = null; const far = Math.hypot(x - q.x, y - q.y) > 9; if (jump && far && ready) { fadeHold = true; fade = 1; dirty = true; } q.x = x; q.y = y; q.a = a; q.t = t; if (far || !ready) Object.assign(p, q); near(true); const k = spotOf(x, y); const own = C.own[k] || k, me = this.turnN = (this.turnN || 0) + 1; try { await chunk(own).p; } catch { if (!ready) { delete chunks[own]; setTimeout(() => me === this.turnN && this.at(x, y, a, t, jump), 4000); return; } } /* 第一段街未載到：留着照片，四秒後再試（介面修正 R18） */ const tx = chunks[own]?.tex; if (fadeHold && tx) await Promise.race([tx, new Promise(r => setTimeout(r, 1500))]); ready = true; fadeHold = false; dirty = true; if (!mob || q.x !== shAt[0] || q.y !== shAt[1]) shadowDirty = true; aeNow = true; const all = load(k).then(() => Promise.all(Object.values(chunks).map(c => c.tex))).then(() => { aeNow = true; dirty = true; }); O.onReady?.(all); },
   focus(id) { const f = C.fronts.find(f => f.bars.includes(id)); if (!f) return; const s = C.signs.find(s => s.id === id), mx = (f.a[0] + f.b[0]) / 2, my = (f.a[1] + f.b[1]) / 2, w = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]), ux = (f.b[0] - f.a[0]) / w, uy = (f.b[1] - f.a[1]) / w, nx = uy, ny = -ux, hi = s ? s.p[2] : 1.6; let best = null; for (const side of [1, -1]) for (const d of [2.3, 2, 1.7, 1.4]) for (const l of [1.9, 1.5, 1.1, .7]) { const x = mx + nx * d + ux * l * side, y = my + ny * d + uy * l * side; if (!best && walk(x, y)) best = [x, y]; } best ||= [mx + nx * 1.1, my + ny * 1.1]; const tx = s ? (s.p[0] + mx) / 2 : mx, ty = s ? (s.p[1] + my) / 2 : my, a = Math.atan2(ty - best[1], tx - best[0]), D = Math.hypot(tx - best[0], ty - best[1]), t = cl(Math.atan2((hi > 3.4 ? hi * .8 : 1.75) - EYE, D), -.1, .8); if (Math.hypot(best[0] - q.x, best[1] - q.y) < 7 && ready) { const r = path(...best); if (r && r.length > 1) { r.shift(); route = r; route.turn = false; q.a = a; q.t = t; near(true); return; } } this.at(...best, a, t); },
   route(id, from) { const f = C.fronts.find(f => f.bars.includes(id)); if (!f) return null; const g = from && C.fronts.find(f => f.bars.includes(from)), gw = g && Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]), s = g ? [(g.a[0] + g.b[0]) / 2 + (g.b[1] - g.a[1]) / gw * .9, (g.a[1] + g.b[1]) / 2 - (g.b[0] - g.a[0]) / gw * .9] : C.spots.gate, o = { ...q }; Object.assign(q, { x: s[0], y: s[1] }); const mx = (f.a[0] + f.b[0]) / 2, my = (f.a[1] + f.b[1]) / 2, w = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]), r = path(mx + (f.b[1] - f.a[1]) / w * .9, my - (f.b[0] - f.a[0]) / w * .9); Object.assign(q, o); if (!r) return null; let m = 0; for (let i = 1; i < r.length; i++) m += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]); return { p: r, m, c: [mx, my] }; },
   hold(v) { hold = v; if (v) route = null; }, turn(v) { q.a += v; near(); }, time(h) { hour = h; light(); aeNow = true; }, shift(v) { off = v; size(); }, view(o) { Object.assign(q, o); Object.assign(p, q); near(true); dirty = true; aeNow = true; }, refresh() { dirty = true; },
