@@ -1,4 +1,4 @@
-// 四种语言的界面文字、街名、分类、守则。酒吧内容在 text.<语言>.json。
+
 window.GGI = {
 langs: { zh: "简体中文", hk: "繁體中文", en: "English", ja: "日本語", ko: "한국어" },
 ui: {

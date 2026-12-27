@@ -339,7 +339,7 @@ let lastX = [0, 0, 0]; addEventListener("click", e => { const [at, x, y] = lastX
 document.addEventListener("click", e => {
   const b = e.target.closest("button,dialog"); if (!b) return; const d = b.dataset; if (b.id === "room") { if (e.target === b && e.clientX < b.getBoundingClientRect().left) shut(); return; }
   if ("share" in d && by[cur]) {
-    const url = "https://goldenkun-guide.github.io/" + cur + ".html", title = by[cur].n;
+    const url = "https://goldenkun-guide.github.io/" + cur + ".html?v=" + $("edition").textContent, title = by[cur].n;
     const [done, manual] = {hk:["已複製店舖連結","複製店舖連結"],zh:["已复制店铺链接","复制店铺链接"],ja:["お店のリンクをコピーしました","お店のリンクをコピー"],ko:["가게 링크를 복사했어요","가게 링크 복사"],en:["Bar link copied","Copy bar link"]}[lang];
     (async () => {
       if (navigator.share) {

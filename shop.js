@@ -1,32 +1,32 @@
 "use strict";
-// 店里那一页：封面是这家店晚上八点的门面，往下是酒牌、营业、故事、渊源、位置。
+
 window.GGShop = c => {
 const { t, esc, X, mine, signs, img, where, icon, links, handle, hours, open, strips, spot, beside, todayH, cost, dtext, gl, safe, rally, tokyo, by } = c;
-// 从招牌颜色取一支看得清的灯光色
+
 function tone(h) {
   const n = parseInt((h || "#ffcf8a").slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, M = Math.max(r, g, b) / 255, m = Math.min(r, g, b) / 255, d = M - m, l = (M + m) / 2; let s = d ? d / (1 - Math.abs(2 * l - 1) || 1) : 0, H = 0;
   if (d) H = M === r / 255 ? ((g - b) / 255 / d + 6) % 6 : M === g / 255 ? (b - r) / 255 / d + 2 : (r - g) / 255 / d + 4; H *= 60; if (s < .14 || l > .93 || l < .07) { H = 36; s = .8; }
   return `--g:hsl(${H.toFixed(0)} ${Math.min(95, s * 100).toFixed(0)}% 58%);--k1:hsl(${H.toFixed(0)} ${Math.min(82, 34 + s * 42).toFixed(0)}% ${H > 215 && H < 292 ? 80 : 74}%);--k2:hsl(${H.toFixed(0)} ${Math.min(72, 34 + s * 34).toFixed(0)}% ${H > 38 && H < 200 ? 27 : 35}%);--h:${H.toFixed(0)}`;
 }
-// 开业年份已经用大字写了，故事里单独一句“某年开业”就不再重复
+
 const BORN = /^(\d{4}年(\d+月)?(\d+日)?(开业|開業|開店|オープン)。|Opened (in|on) [A-Za-z0-9 ,]+\.|\d{4}년( ?\d+월)?( ?\d+일)?에 문을 열었다\.)\s*/;
 const wide = s => [...s].reduce((a, x) => a + (/[\u2e80-\uffef]/.test(x) ? 1 : /[A-Z]/.test(x) ? .68 : .52), 0), size = n => { const w = wide(n), l = Math.max(...n.split(/\s+/).map(wide)); return w <= 4 ? 66 : w <= 6.5 && l <= 6 ? 56 : w <= 10 ? 44 : w <= 16 || l <= 8 ? 36 : 29; }, long = n => Math.max(1, ...(n.match(/[A-Za-z0-9'’.&-]+/g) || []).map(wide)) * 1.22; // long：最長的英文字有多闊，窄屏上不拆開它
 const hm = x => { const h = Math.floor(x); return `${x === 24 ? "24" : h % 24}:${String(Math.round((x - h) * 60)).padStart(2, "0")}`; };
 
-// 出處的名稱：@ 開頭是店方自己的帳戶
+
 const SRC = { "@x": ["店家的X", "店方X", "the bar’s X", "店のX", "가게 X"], "@ig": ["店家的Instagram", "店方Instagram", "the bar’s Instagram", "店のInstagram", "가게 인스타그램"], "@fb": ["店家的Facebook", "店方Facebook", "the bar’s Facebook", "店のFacebook", "가게 페이스북"], "@hp": ["店家网站", "店方網站", "the bar’s website", "店のサイト", "가게 홈페이지"], "食べログ": ["食べログ", "食べログ", "Tabelog", "食べログ", "타베로그"], "納涼感謝祭 2026": ["2026年纳凉感谢祭名单", "2026年納涼感謝祭名單", "Summer festival list 2026", "納涼感謝祭 2026", "2026년 납량 감사제 명단"], "桜まつり 2026": ["2026年樱花祭名单", "2026年櫻花祭名單", "Cherry blossom festival list 2026", "桜まつり 2026", "2026년 벚꽃 축제 명단"], "浴衣でゴールデン街 2026": ["2026年浴衣活动名单", "2026年浴衣活動名單", "Yukata event list 2026", "浴衣でゴールデン街 2026", "2026년 유카타 행사 명단"], "組合の店舗紹介": ["商店会的店铺介绍", "商店會的店舖介紹", "the association’s bar page", "組合の店舗紹介", "상점가 조합의 가게 소개"], "組合の配置図": ["商店会的店铺分布图", "商店會的店舖分佈圖", "the association’s map", "組合の配置図", "상점가 조합의 가게 배치도"] };
 const srcN = n => SRC[n]?.[["zh", "hk", "en", "ja", "ko"].indexOf(c.lang)] || n;
-// 每一項資料的出處和日期：店方、指南、客人；有第二個來源也列出來
+
 const DAY = 864e5, days = d => Math.floor((Date.now() - Date.parse(d + (d.length > 7 ? "" : d.length > 4 ? "-15" : "-07-01") + "T00:00:00+09:00")) / DAY);
-// 每個來源自成一段，放不下就整段落下一行。兩個都舊，才在最後提醒一次；只要有一個較新，或該頁近日仍這樣寫，就不提
+
 const from = (b, k) => { const l = b.fs?.[k]?.slice(0, 2); if (!l?.length) return ""; const one = ([n, u, d, s], i) => `<span>${i ? `<em>${t("also")}</em>` : ""}<a href="${safe(u)}" target="_blank" rel="noopener">${esc(i ? srcN(n) : srcN(n).replace(/^the /, "The "))}</a>${{ en: ", ", ko: ", ", ja: "、" }[c.lang] || "，"}<time>${esc(d ? dtext(d) : t("seen", { d: dtext(s || c.seenOn(b) || "") }))}</time></span>`, D = l.map(x => x[2] || x[3] || c.seenOn(b) || "").sort().pop(); return `<span class="fr">${l.map(one).join(" ")}${D && days(D) > 540 ? `<i>${esc(t("oldSrc"))}</i>` : ""}</span>`; };
-// 資料最後核對的日子；太舊就提醒先問店方
+
 const checked = b => { const d = c.seenOn(b); if (!d) return `<p class="ck old">${icon("hand")}<span>${esc(t("ckNo"))}</span></p>`; const n = days(d); return `<p class="ck${n > 60 ? " old" : ""}">${icon(n > 60 ? "hand" : "tick")}<span>${esc(t("ck", { d: dtext(d) }))}${n > 60 ? (/^(en|ko)$/.test(c.lang) ? ". " : "。") + esc(t("ckOld", { n })) : ""}</span></p>`; };
 const own = b => links(b).filter(l => l[0] !== "fb" || links(b).length === 1).slice(0, 3).map(([k, n, u]) => `<a href="${safe(u)}" target="_blank" rel="noopener">${esc(k === "hp" || k === "fb" ? n : `${n} ${handle(k, u)}`)}</a>`).join(c.lang === "en" || c.lang === "ko" ? ", " : "、");
-// 營業時間另有一句說明（h）時一併寫出；只是把時間再寫一次的不重複。「休息日：每日營業」自相矛盾，這類句子不加標籤
+
 const bare = s => !s.replace(/\d+|翌日?|次日|每[日天]|毎日|(?:星期|[周週])?[一二三四五六日月火水木金土](?:曜日?)?|[はまでから起至到時間]|小[時时]|hours?|시간|(?:the )?next (?:day|morning)|daily|every day|(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?s?\b|\b(?:to|until|and|on|from)\b|다음 날|매일|[월화수목금토일](?:요일)?|부터|까지|[은는]/gi, "").replace(/[\s\p{P}\p{S}]+/gu, "");
 const shutOn = v => c.lang === "en" && /^(open|no .*clos|irregular clos|one source|sources)/i.test(v) || /^(?:营业日|營業日|営業日|영업일)|^[^，。（(；;]*?(?:营业|營業|営業|영업)(?=$|[，。、,（(；;])/.test(v) ? esc(v) : `${t("c")}${/^(en|ko)$/.test(c.lang) ? ": " : "："}${esc(v)}`;
-// 時間線：由上午十一時到翌日七時；七時至十一時不在線上，不畫「現在」
+
 const A = 11, Z = 31, k = h => (Math.max(A, Math.min(Z, h)) - A) / (Z - A) * 100, pos = () => { const h = tokyo().h; return h >= 7 && h < 11 ? null : k(h < 11 ? h + 24 : h); };
 const now = d => { const m = d.querySelector(".ax .ln>b"), p = pos(); if (m) { m.hidden = p === null; m.style.left = (p ?? 0) + "%"; } };
 function time(b, x, yr) {
@@ -34,7 +34,7 @@ function time(b, x, yr) {
   const src = b.fs?.h ? "" : b.oh ? [b.oha ? t("ownD", { d: dtext(b.oha) }) : b.ohx ? t("own") : yr].filter(Boolean).join("") : yr, R = c.tonight(b), p = pos(), one = ([a, z]) => z - a >= 24 ? `<b class="al">${t("h24")}</b>` : `<b>${hm(a)}</b><i>–</i><b>${hm(z)}</b>`;
   return `<div class="hrs">${R ? `<p class="now">${R.length ? `<small>${t("today")}</small>` + R.map((r, i) => `<span class="rg">${one(r)}${R[i + 1] ? "<i>/</i>" : ""}</span>`).join("") : `<b class="of">${t("offToday")}</b>`}</p>${R.length ? `<div class="ax" aria-hidden="true"><div class="ln">${R.flatMap(([s, e]) => e - s >= 24 ? [[A, Z]] : s < A ? [[s, e], [s + 24, e + 24]] : [[s, e]]).filter(([s, e]) => e > A && s < Z).map(([s, e]) => `<i style="left:${k(s)}%;width:${k(e) - k(s)}%"></i>`).join("")}<b${p === null ? " hidden" : ""} style="left:${p ?? 0}%"></b></div><div class="tk">${[12, 15, 18, 21, 24, 27, 30].map(h => `<span style="left:${k(h)}%">${h > 24 ? h - 24 : h}</span>`).join("")}</div></div>` : ""}` : ""}<p class="wk">${esc(H)}${b.oh && x.h && !bare(x.h) ? `<br>${esc(x.h)}` : ""}${x.c ? `<br>${shutOn(x.c)}` : ""}</p>${src ? `<p class="dim">${esc(src)}</p>` : from(b, "h")}${(b.fs?.h || []).some(s => s[1] === b.fs.c?.[0]?.[1]) ? "" : from(b, "c")}${c.nyDays() && !c.nyOn(b) ? `<p class="dim">${t("nyAll")}</p>` : ""}</div>`;
 }
-// 左右楼上楼下，照实际方位摆
+
 function near(b) {
   const N = Object.fromEntries(beside(b)), cell = (k, z) => z ? `<button data-to="${z.id}" class="${k}${mine(z.id).been ? " done" : ""}"><span class="t${signs[z.id]?.lt ? " lt" : ""}">${img(z)}</span><small>${t(k)}${/^n[lr]$/.test(k) && z.f !== b.f ? ` · <span class="nw">${esc(c.floor(z.f))}</span>` : ""}</small><b lang="ja">${esc(z.n)}</b></button>` : "";
   return Object.keys(N).length ? `<section data-part="n"><h3>${t("besides")}</h3><div class="nb">${cell("nu", N.nu)}${cell("nl", N.nl)}<div class="me"><span class="t${signs[b.id]?.lt ? " lt" : ""}">${img(b)}</span><small>${t("thisOne")}</small></div>${cell("nr", N.nr)}${cell("nd", N.nd)}</div></section>` : "";
