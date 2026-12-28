@@ -3,7 +3,8 @@
 
 const ver = f => window.GV?.[f] ? `${f}?v=${GV[f]}` : f;
 
-const js = (f, o, n = o ? 8 : 2) => fetch(ver(f), o).then(r => { if (!r.ok) throw f; return r.json(); }).catch(e => n ? new Promise(k => setTimeout(k, o ? 900 * (9 - n) : 900)).then(() => js(f, o, n - 1)) : Promise.reject(e)), LOW = { priority: "low" }, bad = e => console.error(e);
+
+const js = (f, o, n = o ? 8 : 2) => (window.GP?.[f] || fetch(ver(f), o).then(r => { if (!r.ok) throw f; return r.json(); })).catch(e => n ? new Promise(k => setTimeout(k, o ? 900 * (9 - n) : 900)).then(() => (window.GP && delete GP[f], js(f, o, n - 1))) : Promise.reject(e)), LOW = { priority: "low" }, bad = e => console.error(e);
 const $ = id => document.getElementById(id), G = window.GGI, LI = { zh: 0, en: 1, ja: 2, ko: 3, hk: 4 }, TAG = { zh: "zh-CN", hk: "zh-HK", en: "en", ja: "ja", ko: "ko" };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])), safe = u => /^https?:\/\//.test(u || "") ? esc(u) : "";
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } } };
@@ -70,6 +71,10 @@ const links = b => { const k = b.k || {}, a = []; if (k.x) a.push(["x", "X", `ht
 
 const over = b => /^(closed|moved)$/.test(b.st), FL = { now: b => open(b) === true, nc: b => b.a.nc && !over(b), ok1: b => b.a.ok1 && !over(b), en: b => b.a.en && !over(b), fd: b => !over(b) && (X(b).m || []).some(m => m[0] === "f"), mn: b => !over(b) && (X(b).m || []).length > 0, f1: b => b.f.startsWith("1"), been: b => mine(b.id).been };
 
+
+const menuOk = {}, menuBusy = {}, menuIn = l => { menuOk[l] = true; fresh(); if (st.q) draw(); if (l === lang) refresh(); };
+const menus = (l, o = LOW) => { if (!menuOk[l]) menuBusy[l] ||= js(`menu.${l}.json`, o).then(m => { for (const k in m) if (base[l][k]) base[l][k].m = m[k]; menuIn(l); }).catch(e => { bad(e); delete menuBusy[l]; if (l === lang) refresh(); }); };
+
 let index = null, asked = null; const fresh = () => { index = asked = null; xs = {}; }, find = () => {
   if (!st.q.trim()) return null; if (asked?.q === st.q) return asked;
 
@@ -123,7 +128,7 @@ function marks(on = new Set(bars.filter(b => hit(b)).map(b => b.id))) { $("spots
 const lack = () => `<p class="ask">${t("fAsk")} <a href="https://www.instagram.com/goldenkun.guide" target="_blank" rel="noopener">@goldenkun.guide</a></p>`;
 const hints = () => { const e = $("sug"), f = find(), a = f && document.activeElement === $("q") ? byName(bars).slice(0, 6) : [], tx = f && !a.length ? [...f.m.entries()].filter(x => hit(by[x[0]])).sort((x, y) => y[1] - x[1]).slice(0, 5).map(x => by[x[0]]) : []; e.hidden = !f || document.activeElement !== $("q") || !a.length && !f.m.size; if (e.hidden) return; const n = [...f.m.keys()].filter(i => hit(by[i])).length; e.innerHTML = (f.near ? `<li class="nr">${t("fNear")}</li>` : tx.length ? `<li class="nr">${t("fText")}</li>` : "") + (a.length ? a : tx).map(b => `<li><button data-id="${b.id}">${img(b, true)}<span><b lang="ja">${esc(b.n)}</b><small>${esc([sub(b, X(b)), sn(b.s)].filter(Boolean).join("・"))}</small></span></button></li>`).join("") + (n && !((a.length || tx.length) === n && n < 7) ? `<li><button data-all>${t("fAll", { n })}</button></li>` : ""); };
 
-let restP = null; const rest = () => restP ||= Promise.all(["hk", "zh", "ja", "ko", "en"].filter(l => !base[l]).map(l => js(`text.${l}.json`).then(o => { base[l] = o; }).catch(() => { restP = null; }))).then(() => { fresh(); if (st.q) draw(); });
+let restP = null; const rest = () => restP ||= Promise.all(["hk", "zh", "ja", "ko", "en"].filter(l => !base[l]).map(l => js(`text.${l}.json`).then(o => { base[l] = o; menuOk[l] = true; }).catch(() => { restP = null; }))).then(() => { fresh(); if (st.q) draw(); });
 
 const land = () => { if ($("book").open) { bookUp(false); const c = $("count"); c.tabIndex = -1; c.focus({ preventScroll: true }); } goTo(document.querySelector("main")); };
 const step3 = () => { const p = bars.filter(b => !mine(b.id).been && !X(b).x && !b.a.mem && !gone(b)), o = p.filter(b => open(b) !== false), u = o.length > 6 ? o : p, a = u[Math.floor(Math.random() * u.length)]; if (!a) return toast(t("rNone")); const at = b => { const f = frontOf(b.id); return f ? [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2] : [0, 0]; }, z = at(a), l = p.filter(b => b !== a && open(b) !== false).map(b => [b, Math.abs(at(b)[0] - z[0]) + Math.abs(at(b)[1] - z[1]) + (b.g.some(g => a.g.includes(g)) ? 14 : 0) + Math.random() * 16]).sort((x, y) => x[1] - y[1]).slice(0, 2).map(x => x[0]); wipe(); st.set = { k: "tonight", l: [] }; st.three = [a, ...l].map(b => b.id); draw(); land(); };
@@ -176,11 +181,12 @@ let seg = null; const whole = s => { if (!window.Intl?.Segmenter) return esc(s);
 const tate = s => String(s).split(/([-−]?[A-Za-z0-9]+(?:,\d{3})?)/).map((x, i) => !(i % 2) ? whole(x) : x.length <= 2 || /^[-−]?[\d,]{1,5}$/.test(x) ? `<span class="tcy">${esc(x.replace(",", ""))}</span>` : /^[A-Z0-9]{3,6}$/.test(x) ? `<span class="up">${esc(x)}</span>` : esc(x)).join("");
 
 const tag = s => { const m = /^(?:From |每杯|一杯|1杯|한 잔 )?(\d[\d,]*)(?: ?(?:円|日圓|日元|yen|엔))?(起|から|부터|〜|~|～)?$/.exec(s || ""); return m ? `${m[1].replace(/,/g, "")}円${m[2] || /^From/.test(s) ? "〜" : ""}` : ""; };
-const strips = m => `<div class="rail" role="tablist" aria-label="${esc(t("menu"))}">${m.map((a, i) => `<button role="tab" data-m="${i}" aria-selected="${!i}" class="k${(hash(a[1]) % 4)}${a[0] === "f" ? " fd" : ""}"><span><b lang="ja">${tate(a[7] || a[1])}</b>${tag(a[3]) ? `<i>${tate(tag(a[3]))}</i>` : ""}</span></button>`).join("")}</div><div class="dish" id="dish" role="tabpanel">${dish(m[0])}</div>`;
+
+const strips = m => !menuOk[lang] && m[0].length < 3 ? `<div class="soon" role="status">${menuBusy[lang] ? `<p>${t("menuW")}</p>` : `<p>${t("loadBad")}</p><button class="b" data-again>${t("retry")}</button>`}</div>` : `<div class="rail" role="tablist" aria-label="${esc(t("menu"))}">${m.map((a, i) => `<button role="tab" data-m="${i}" aria-selected="${!i}" class="k${(hash(a[1]) % 4)}${a[0] === "f" ? " fd" : ""}"><span><b lang="ja">${tate(a[7] || a[1])}</b>${tag(a[3]) ? `<i>${tate(tag(a[3]))}</i>` : ""}</span></button>`).join("")}</div><div class="dish" id="dish" role="tabpanel">${dish(m[0])}</div>`;
 const dish = a => `<h4>${icon(a[0] === "f" ? "bw" : "gl")}<span>${esc(a[1])}</span>${a[3] ? `<em>${esc(a[3])}</em>` : ""}</h4>${a[2] ? `<p>${esc(a[2])}</p>` : ""}<small>${esc(t("by_" + a[5]))} · ${a[4] ? esc(dtext(String(a[4]))) : t("yq")} · <a href="${safe(a[6])}" target="_blank" rel="noopener">${esc(a[8])}</a></small>`;
 let sheet = null; const paper = b => { const e = document.createElement("template"); e.innerHTML = shop.html(b).replace(/>\s*\n\s*</g, "><"); return e.content; }, stateOf = b => tokyo().iso + open(b), nameTab = b => { if (!window.claude) document.title = (b ? b.n + "｜" : "") + t("titleN"); };
 function room(id) {
-  const b = by[id]; if (!b) return; cur = id; room.k = stateOf(b); const d = $("room"), was = d.open, T = $("toast"); if (d.contains(T)) document.body.append(T);
+  const b = by[id]; if (!b) return; cur = id; menus(lang, {}); room.k = stateOf(b); const d = $("room"), was = d.open, T = $("toast"); if (d.contains(T)) document.body.append(T);
   sheet = paper(b); d.replaceChildren(sheet.cloneNode(true)); if (was && !T.hidden) d.append(T); nameTab(b); layer();
   if (was) d.querySelector("article").focus({ preventScroll: true }); else { d.showModal(); if (scene) Street.shift(innerWidth > 1000 ? 310 : 0); } snug(d); d.scrollTop = 0; preview(id); snap(420);
 }
@@ -278,7 +284,7 @@ const unsent = () => store.set("gg-unsent", JSON.stringify([...pend])), later = 
 let full = false; function save(id, v) { if (!id) return; if (!full) my = { ...my, ...stored() }; my[id] = { ...mine(id), ...v }; const was = full; full = !store.set("gg-my", JSON.stringify(my)); if (full && !was && local) setTimeout(() => toast(t("noStore"))); pend.add(id); unsent(); later(id); }
 const again = () => { if (document.hidden || full) return; const o = { ...my, ...stored() }; if (JSON.stringify(o) === JSON.stringify(my)) return; my = o; draw(); rally.merged(); refresh(); }; addEventListener("storage", again); document.addEventListener("visibilitychange", again);
 async function flush(id) { if (!db || !uid || !live || busy.has(id) || !pend.has(id)) return; const v = my[id]; if (!v) { pend.delete(id); return unsent(); } busy.add(id); let good = false; try { await db.doc(`data/users/${uid}/${id}`).set(v); good = true; } catch { toast(t("syncBad")); } busy.delete(id); if (good && JSON.stringify(my[id]) === JSON.stringify(v)) { pend.delete(id); unsent(); } else if (good) later(id); }
-addEventListener("online", () => { watch(); tick(); for (const id of pend) later(id, 800); });
+addEventListener("online", () => { watch(); tick(); if (base[lang]) menus(lang); for (const id of pend) later(id, 800); });
 
 const num0 = (x, m) => Number.isFinite(x) && x >= 0 && x <= m, okOh = a => Array.isArray(a) && a.length && a.every(o => Array.isArray(o?.d) && o.d.length && o.d.every(d => Number.isInteger(d) && num0(d, 6)) && Array.isArray(o.r) && o.r.length && o.r.every(r => r?.length === 2 && num0(r[0], 48) && num0(r[1], 48) && r[0] < r[1])), day0 = s => /^\d{4}-\d\d-\d\d$/.test(s) && s <= isoOf(Date.now() + 2 * DAY);
 
@@ -315,7 +321,7 @@ async function sync() {
 let tt; const toast = (s, act, fn) => { const e = $("toast"); e.textContent = s; if (act) { const b = document.createElement("button"); b.textContent = act; b.onclick = () => { e.hidden = true; fn(); }; e.append(b); } ($("room").open ? $("room") : $("book").open ? $("book") : document.body).append(e); e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; document.body.append(e); }, act ? 6000 : 3600); };
 
 async function speak(l) {
-  if (!base[l]) base[l] = await js(`text.${l}.json`); store.set("gg-lang", l); words(l); fresh(); drawMap(); draw(); if (!weak()) requestAnimationFrame(() => setTimeout(fonts, 0, l)); drawNews(); rally.draw(); if (scene) onNear(...nearL); if (env) onLight(env); refresh();
+  if (!base[l]) { const o = await js(`list.${l}.json`); base[l] ||= o; } store.set("gg-lang", l); words(l); fresh(); drawMap(); draw(); if (!weak()) requestAnimationFrame(() => setTimeout(fonts, 0, l)); drawNews(); rally.draw(); if (scene) onNear(...nearL); if (env) onLight(env); if (cur) menus(l, {}); refresh(); if (!cur) requestAnimationFrame(() => setTimeout(menus, 0, l)); // 名錄先畫出來，招牌先走
 }
 
 function words(l) {
@@ -351,7 +357,7 @@ document.addEventListener("click", e => {
     })();
     return;
   }
-  if (d.id) enter(d.id); else if (d.to) enter(d.to); else if ("x" in d) shut(); else if (d.s) street(d.s); else if (b.id === "three") st.three && st.set?.k === "tonight" ? step3() : pick3(); else if (d.m) { const a = X(by[cur]).m[+d.m]; for (const e of $("room").querySelectorAll("[data-m]")) e.setAttribute("aria-selected", e === b); $("dish").innerHTML = dish(a); snug($("dish")); } else if ("go3" in d) { const id = cur; shut(); bookUp(false); look(); Street.focus(id); }
+  if (d.id) enter(d.id); else if (d.to) enter(d.to); else if ("x" in d) shut(); else if (d.s) street(d.s); else if (b.id === "three") st.three && st.set?.k === "tonight" ? step3() : pick3(); else if ("again" in d) { menus(lang, {}); refresh(); } else if (d.m) { const a = X(by[cur]).m[+d.m]; for (const e of $("room").querySelectorAll("[data-m]")) e.setAttribute("aria-selected", e === b); $("dish").innerHTML = dish(a); snug($("dish")); } else if ("go3" in d) { const id = cur; shut(); bookUp(false); look(); Street.focus(id); }
   else if (d.g || d.f) { const s = d.g ? st.g : st.f, k = d.g || d.f; if (st.three) st.set = null; st.three = null; s.has(k) ? s.delete(k) : s.add(k); if (d.g && innerWidth <= 760) st.open = false; draw(); if (d.g && innerWidth <= 760 && s.has(k)) { $("quick").scrollLeft = 0; document.querySelector("main").scrollIntoView(); } (document.querySelector(d.g ? st.open ? `#chips [data-g="${k}"]` : `#quick [data-g="${k}"]` : `#quick [data-f="${k}"]`) || $("kinds")).focus({ preventScroll: true }); }
   else if ("clear" in d) { wipe(); draw(); if (!e.detail) $("saved").focus({ preventScroll: true }); } else if ("three" in d) step3();
   else if ("keep" in d) { const on = !mine(cur).keep; b.querySelector("span").textContent = t(on ? "kept" : "keep"); b.setAttribute("aria-pressed", on); save(cur, { keep: on }); draw(); if (on && local && !full && !store.get("gg-told")) { store.set("gg-told", "1"); toast(t("told"), t("told2"), () => { shut(); guide(); $("abD").querySelector(".kp").previousElementSibling.scrollIntoView(); }); } } else if ("to1" in d) { const p = $("room").querySelector("[data-punch]"); $("room").querySelector(".punch")?.scrollIntoView({ block: "center" }); p?.click(); }
@@ -389,7 +395,7 @@ $("kinds").addEventListener("click", () => { const far = $("quick").getBoundingC
 
 let wish = 0; $("lang").addEventListener("change", e => {
   const s = e.target, l = s.value, n = ++wish, last = () => n === wish, no = e => { if (!last()) return; wish++; bad(e); s.classList.remove("busy"); s.value = lang; toast(t("loadBad"), t("retry"), () => { s.value = l; s.dispatchEvent(new Event("change")); }); };
-  s.classList.add("busy"); if (!base[l]) setTimeout(() => base[l] || no("slow"), 15e3); (base[l] ? Promise.resolve() : js(`text.${l}.json`).then(o => { base[l] = o; })).then(() => last() && speak(l).then(() => s.classList.remove("busy"))).catch(no);
+  s.classList.add("busy"); if (!base[l]) setTimeout(() => base[l] || no("slow"), 15e3); (base[l] ? Promise.resolve() : js(`list.${l}.json`).then(o => { base[l] ||= o; })).then(() => last() && speak(l).then(() => s.classList.remove("busy"))).catch(no);
 });
 $("clock").addEventListener("input", e => { manual = true; scene && Street.time(e.target.value / 60); }); $("nowB").addEventListener("click", () => { manual = false; scene && Street.time(null); });
 for (const [i, v] of [["fwd", 1], ["bck", -1], ["lft", 0], ["rgt", 0]]) { const b = $(i); let tm2 = 0; const go = () => { if (v) Street.hold(v); else { const f = () => Street.turn(i === "lft" ? .07 : -.07); f(); tm2 = setInterval(f, 30); } }, no = () => { clearInterval(tm2); v && Street.hold(0); }; b.addEventListener("pointerdown", e => { e.preventDefault(); if (!scene) return; go(); try { b.setPointerCapture(e.pointerId); } catch {} }); for (const x of ["pointerup", "pointercancel", "lostpointercapture", "blur", "keyup"]) b.addEventListener(x, no); b.addEventListener("keydown", e => { if (/^(Enter| )$/.test(e.key) && !e.repeat) { e.preventDefault(); go(); } }); b.addEventListener("contextmenu", e => e.preventDefault()); }
@@ -400,7 +406,7 @@ addEventListener("claude:export", e => e.detail.setRows("#list", bars.map(b => {
 
 const plan = o => { CT = o; for (const e of document.querySelectorAll("#plan,#streets [data-map]")) e.hidden = false; };
 
-const weak = () => { const cn = navigator.connection, e = performance.getEntriesByType("resource").find(e => /\/text\.\w\w\.json/.test(e.name)), z = e?.transferSize ?? 1e5, slow = !!e && (z > 2e4 ? e.duration > 1200 : z > 0 && e.duration > 400); if (slow || e?.transferSize > 2e4) store.set("gg-slow", slow ? Date.now() : 0); return !!(cn?.saveData || /2g|3g/.test(cn?.effectiveType || "") || slow || Date.now() - store.get("gg-slow") < 36e5); };
+const weak = () => { const cn = navigator.connection, e = performance.getEntriesByType("resource").find(e => /\/list\.\w\w\.json/.test(e.name)), z = e?.transferSize ?? 1e5, slow = !!e && (z > 2e4 ? e.duration > 860 : z > 0 && e.duration > 400); if (slow || e?.transferSize > 2e4) store.set("gg-slow", slow ? Date.now() : 0); return !!(cn?.saveData || /2g|3g/.test(cn?.effectiveType || "") || slow || Date.now() - store.get("gg-slow") < 36e5); };
 
 async function town() {
   const want = readS("gg-big"), poor = !want && weak(), flat = () => { $("load").hidden = true; $("scene").classList.add("flat"); if (!cur) toast(t("no3d")); };
@@ -436,7 +442,7 @@ const start = async keep => {
     return data;
   }).catch(bad);
   const l0 = lang, SJ = js("signs.json").catch(e => { bad(e); return {}; }); let a, x;
-  try { [a, x] = await Promise.all([js("bars.json"), js(`text.${l0}.json`)]); } catch (e) { bad(e); $("list").innerHTML = `<p class="none" data-t="loadBad">${t("loadBad")}</p><button class="b" data-t="retry">${t("retry")}</button>`; $("list").querySelector("button").onclick = () => location.reload(); return; }
+  try { [a, x] = await Promise.all([js("bars.json"), js(`list.${l0}.json`)]); } catch (e) { bad(e); $("list").innerHTML = `<p class="none" data-t="loadBad">${t("loadBad")}</p><button class="b" data-t="retry">${t("retry")}</button>`; $("list").querySelector("button").onclick = () => location.reload(); return; }
   base[l0] = x; bars = a; bars.forEach(b => { b.g ||= []; b.a ||= {}; by[b.id] = b; if (b.until && !b.st && tokyo().iso > b.until) b.st = "paused"; });  /* until：已公布在現址營業到哪一天 */ st.q = $("q").value ||= keep.q || ""; st.g = new Set((keep.g || []).filter(k => G.genres[k])); st.f = new Set((keep.f || []).filter(k => FL[k])); st.open = !!keep.open; st.mine = !!keep.mine; if (G.streets[keep.s]) st.s = keep.s;
   signs = await Promise.race([SJ, new Promise(k => setTimeout(k, 800, signs))]); await speak(lang); if (st.q && !find().m.size) rest(); const h = location.hash.slice(1), y = readS("gg-y"); if (y && scrollY < 10 && (document.wasDiscarded || performance.getEntriesByType("navigation")[0]?.type !== "navigate")) toMark(y[1]) ? hold(y[1]) : scrollTo(0, y[0]); by[h] ? enter(h) : layer();
   let lt; const late = (q, f) => o => { f(o); document.querySelectorAll(q).forEach(e => { e.hidden = false; }); clearTimeout(lt); lt = setTimeout(() => { drawMap(); marks(); rally.draw(); refresh(); }, 80); };
@@ -444,7 +450,7 @@ const start = async keep => {
     if (!data) return;
     plan(CT || data);
     if (!$("map").querySelector("[data-id]")) { drawMap(); marks(); refresh(); }
-  }).catch(bad); js("rally.json", LOW).then(late(".rx", o => rally.load(o))).catch(bad); js("news.json", LOW).then(o => { addNews(o.news, true); if (!meta.at) addMeta(o.meta); }).catch(bad); if (!base.en) js("text.en.json", LOW).then(o => { base.en = o; fresh(); if (st.q) draw(); }).catch(bad);
+  }).catch(bad); js("rally.json", LOW).then(late(".rx", o => rally.load(o))).catch(bad); js("news.json", LOW).then(o => { addNews(o.news, true); if (!meta.at) addMeta(o.meta); }).catch(bad); if (!base.en) js("text.en.json", LOW).then(o => { base.en = o; menuIn("en"); }).catch(bad);
   tick(); setInterval(tick, 2e4); document.addEventListener("visibilitychange", tick); addEventListener("pageshow", tick); town();
 };
 
